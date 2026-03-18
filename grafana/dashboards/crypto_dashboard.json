@@ -1,0 +1,61 @@
+{
+  "annotations": { "list": [] },
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 0,
+  "links": [],
+  "liveNow": false,
+  "panels": [
+    {
+      "datasource": { "type": "postgres", "uid": "PostgreSQL" },
+      "gridPos": { "h": 12, "w": 24, "x": 0, "y": 0 },
+      "id": 1,
+      "options": {
+        "legend": { "calcs": [], "displayMode": "list", "placement": "bottom", "showLegend": true },
+        "tooltip": { "mode": "single", "sort": "none" }
+      },
+      "targets": [
+        {
+          "datasource": { "type": "postgres", "uid": "PostgreSQL" },
+          "format": "time_series",
+          "rawQuery": true,
+          "rawSql": "SELECT trade_date AS \"time\", close_price AS \"Close Price\", ma_30d AS \"30-Day MA\", ma_7d AS \"7-Day MA\" FROM analytics.mart_crypto_moving_averages WHERE symbol = 'BTCUSDT' ORDER BY trade_date;",
+          "refId": "A"
+        }
+      ],
+      "title": "BTCUSDT Close Price & Moving Averages",
+      "type": "timeseries"
+    },
+    {
+      "datasource": { "type": "postgres", "uid": "PostgreSQL" },
+      "gridPos": { "h": 10, "w": 24, "x": 0, "y": 12 },
+      "id": 2,
+      "options": {
+        "legend": { "calcs": [], "displayMode": "list", "placement": "bottom", "showLegend": true },
+        "tooltip": { "mode": "single", "sort": "none" }
+      },
+      "targets": [
+        {
+          "datasource": { "type": "postgres", "uid": "PostgreSQL" },
+          "format": "time_series",
+          "rawQuery": true,
+          "rawSql": "SELECT trade_date AS \"time\", total_volume AS \"Volume (BTC)\" FROM analytics.mart_crypto_daily_metrics WHERE symbol = 'BTCUSDT' ORDER BY trade_date;",
+          "refId": "A"
+        }
+      ],
+      "title": "BTCUSDT Daily Trading Volume",
+      "type": "barchart"
+    }
+  ],
+  "refresh": "1m",
+  "schemaVersion": 38,
+  "style": "dark",
+  "tags": [],
+  "templating": { "list": [] },
+  "time": { "from": "now-6M", "to": "now" },
+  "timepicker": {},
+  "timezone": "browser",
+  "title": "Crypto Market Analytics (Production)",
+  "uid": "crypto_prod1",
+  "version": 1
+}

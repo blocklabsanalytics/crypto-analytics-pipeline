@@ -4,3 +4,8 @@ sqlalchemy==2.0.25
 psycopg2-binary==2.9.9
 dbt-postgres==1.7.9
 pytest==8.0.0
+python-dotenv==1.0.1
+tenacity==8.2.3
+flake8==7.0.0
+black==24.2.0
+protobuf<4

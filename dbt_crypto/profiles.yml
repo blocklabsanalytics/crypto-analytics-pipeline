@@ -4,9 +4,9 @@ crypto_postgres:
     dev:
       type: postgres
       threads: 4
-      host: localhost
-      port: 5432
-      user: crypto_user
-      pass: crypto_password
-      dbname: crypto_analytics
+      host: "{{ env_var('POSTGRES_HOST', 'localhost') }}"
+      port: "{{ env_var('POSTGRES_PORT', '5432')|as_number }}"
+      user: "{{ env_var('POSTGRES_USER', 'crypto_user') }}"
+      pass: "{{ env_var('POSTGRES_PASSWORD', 'crypto_password') }}"
+      dbname: "{{ env_var('POSTGRES_DB', 'crypto_analytics') }}"
       schema: analytics
