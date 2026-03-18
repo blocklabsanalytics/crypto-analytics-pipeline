@@ -1,0 +1,12 @@
+crypto_postgres:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      threads: 4
+      host: localhost
+      port: 5432
+      user: crypto_user
+      pass: crypto_password
+      dbname: crypto_analytics
+      schema: analytics

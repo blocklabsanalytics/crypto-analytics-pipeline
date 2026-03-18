@@ -1,0 +1,2119 @@
+[0m18:42:02.898774 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x799aa3e036e0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x799aa40fa4e0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x799aa3e00350>]}
+
+
+============================== 18:42:02.951032 | 44dd2f85-763b-4277-983e-194ca59b46f1 ==============================
+[0m18:42:02.951032 [info ] [MainThread]: Running with dbt=1.7.9
+[0m18:42:02.955854 [debug] [MainThread]: running dbt with arguments {'static_parser': 'True', 'log_path': '/home/gideon/crypto-analytics-pipeline/dbt_crypto/logs', 'debug': 'False', 'partial_parse': 'True', 'use_colors': 'True', 'indirect_selection': 'eager', 'no_print': 'None', 'cache_selected_only': 'False', 'use_experimental_parser': 'False', 'write_json': 'True', 'introspect': 'True', 'warn_error': 'None', 'printer_width': '80', 'log_cache_events': 'False', 'quiet': 'False', 'profiles_dir': '.', 'target_path': 'None', 'warn_error_options': 'WarnErrorOptions(include=[], exclude=[])', 'log_format': 'default', 'invocation_command': 'dbt debug', 'version_check': 'True', 'fail_fast': 'False', 'send_anonymous_usage_stats': 'True'}
+[0m18:42:02.960020 [info ] [MainThread]: dbt version: 1.7.9
+[0m18:42:02.963796 [info ] [MainThread]: python version: 3.12.3
+[0m18:42:02.967488 [info ] [MainThread]: python path: /home/gideon/crypto-analytics-pipeline/.venv/bin/python
+[0m18:42:02.971472 [info ] [MainThread]: os info: Linux-6.8.0-106-generic-x86_64-with-glibc2.39
+[0m18:42:03.541868 [info ] [MainThread]: Using profiles dir at .
+[0m18:42:03.545562 [info ] [MainThread]: Using profiles.yml file at ./profiles.yml
+[0m18:42:03.549581 [info ] [MainThread]: Using dbt_project.yml file at /home/gideon/crypto-analytics-pipeline/dbt_crypto/dbt_project.yml
+[0m18:42:03.554130 [info ] [MainThread]: adapter type: postgres
+[0m18:42:03.557745 [info ] [MainThread]: adapter version: 1.7.9
+[0m18:42:04.234904 [info ] [MainThread]: Configuration:
+[0m18:42:04.238415 [info ] [MainThread]:   profiles.yml file [[32mOK found and valid[0m]
+[0m18:42:04.241753 [info ] [MainThread]:   dbt_project.yml file [[32mOK found and valid[0m]
+[0m18:42:04.247033 [info ] [MainThread]: Required dependencies:
+[0m18:42:04.257852 [debug] [MainThread]: Executing "git --help"
+[0m18:42:04.283472 [debug] [MainThread]: STDOUT: "b"usage: git [-v | --version] [-h | --help] [-C <path>] [-c <name>=<value>]\n           [--exec-path[=<path>]] [--html-path] [--man-path] [--info-path]\n           [-p | --paginate | -P | --no-pager] [--no-replace-objects] [--bare]\n           [--git-dir=<path>] [--work-tree=<path>] [--namespace=<name>]\n           [--config-env=<name>=<envvar>] <command> [<args>]\n\nThese are common Git commands used in various situations:\n\nstart a working area (see also: git help tutorial)\n   clone     Clone a repository into a new directory\n   init      Create an empty Git repository or reinitialize an existing one\n\nwork on the current change (see also: git help everyday)\n   add       Add file contents to the index\n   mv        Move or rename a file, a directory, or a symlink\n   restore   Restore working tree files\n   rm        Remove files from the working tree and from the index\n\nexamine the history and state (see also: git help revisions)\n   bisect    Use binary search to find the commit that introduced a bug\n   diff      Show changes between commits, commit and working tree, etc\n   grep      Print lines matching a pattern\n   log       Show commit logs\n   show      Show various types of objects\n   status    Show the working tree status\n\ngrow, mark and tweak your common history\n   branch    List, create, or delete branches\n   commit    Record changes to the repository\n   merge     Join two or more development histories together\n   rebase    Reapply commits on top of another base tip\n   reset     Reset current HEAD to the specified state\n   switch    Switch branches\n   tag       Create, list, delete or verify a tag object signed with GPG\n\ncollaborate (see also: git help workflows)\n   fetch     Download objects and refs from another repository\n   pull      Fetch from and integrate with another repository or a local branch\n   push      Update remote refs along with associated objects\n\n'git help -a' and 'git help -g' list available subcommands and some\nconcept guides. See 'git help <command>' or 'git help <concept>'\nto read about a specific subcommand or concept.\nSee 'git help git' for an overview of the system.\n""
+[0m18:42:04.290215 [debug] [MainThread]: STDERR: "b''"
+[0m18:42:04.293511 [info ] [MainThread]:  - git [[32mOK found[0m]
+
+[0m18:42:04.297322 [info ] [MainThread]: Connection:
+[0m18:42:04.300825 [info ] [MainThread]:   host: localhost
+[0m18:42:04.304120 [info ] [MainThread]:   port: 5432
+[0m18:42:04.307247 [info ] [MainThread]:   user: crypto_user
+[0m18:42:04.310558 [info ] [MainThread]:   database: crypto_analytics
+[0m18:42:04.314454 [info ] [MainThread]:   schema: analytics
+[0m18:42:04.318955 [info ] [MainThread]:   connect_timeout: 10
+[0m18:42:04.322920 [info ] [MainThread]:   role: None
+[0m18:42:04.326236 [info ] [MainThread]:   search_path: None
+[0m18:42:04.330094 [info ] [MainThread]:   keepalives_idle: 0
+[0m18:42:04.334458 [info ] [MainThread]:   sslmode: None
+[0m18:42:04.337907 [info ] [MainThread]:   sslcert: None
+[0m18:42:04.341672 [info ] [MainThread]:   sslkey: None
+[0m18:42:04.345694 [info ] [MainThread]:   sslrootcert: None
+[0m18:42:04.349482 [info ] [MainThread]:   application_name: dbt
+[0m18:42:04.353306 [info ] [MainThread]:   retries: 1
+[0m18:42:04.356735 [info ] [MainThread]: Registered adapter: postgres=1.7.9
+[0m18:42:04.361240 [debug] [MainThread]: Acquiring new postgres connection 'debug'
+[0m18:42:04.366696 [debug] [MainThread]: Using postgres connection "debug"
+[0m18:42:04.370451 [debug] [MainThread]: On debug: select 1 as id
+[0m18:42:04.374197 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m18:42:04.422827 [debug] [MainThread]: SQL status: SELECT 1 in 0.0 seconds
+[0m18:42:04.427652 [debug] [MainThread]: On debug: Close
+[0m18:42:04.431619 [info ] [MainThread]:   Connection test: [[32mOK connection ok[0m]
+
+[0m18:42:04.434509 [info ] [MainThread]: [32mAll checks passed![0m
+[0m18:42:04.439430 [debug] [MainThread]: Connection 'debug' was properly closed.
+[0m18:42:04.442422 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x799aa40fa4e0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x799aa50e7e90>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x799aa8d3bd10>]}
+[0m18:42:04.445136 [debug] [MainThread]: Flushing usage events
+[0m18:43:23.969192 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x75872f682c30>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x75872f9555b0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x75872fd11100>]}
+
+
+============================== 18:43:23.981217 | 8b5ec7cf-d907-420c-a99d-3253ebf88c31 ==============================
+[0m18:43:23.981217 [info ] [MainThread]: Running with dbt=1.7.9
+[0m18:43:23.986313 [debug] [MainThread]: running dbt with arguments {'static_parser': 'True', 'use_experimental_parser': 'False', 'fail_fast': 'False', 'invocation_command': 'dbt run', 'no_print': 'None', 'warn_error': 'None', 'warn_error_options': 'WarnErrorOptions(include=[], exclude=[])', 'target_path': 'None', 'printer_width': '80', 'debug': 'False', 'version_check': 'True', 'send_anonymous_usage_stats': 'True', 'introspect': 'True', 'log_path': '/home/gideon/crypto-analytics-pipeline/dbt_crypto/logs', 'use_colors': 'True', 'partial_parse': 'True', 'profiles_dir': '.', 'quiet': 'False', 'write_json': 'True', 'log_format': 'default', 'indirect_selection': 'eager', 'log_cache_events': 'False', 'cache_selected_only': 'False'}
+[0m18:43:25.373236 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': '8b5ec7cf-d907-420c-a99d-3253ebf88c31', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x75872f121eb0>]}
+[0m18:43:25.979780 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': '8b5ec7cf-d907-420c-a99d-3253ebf88c31', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x75872f71f710>]}
+[0m18:43:25.985229 [info ] [MainThread]: Registered adapter: postgres=1.7.9
+[0m18:43:26.042528 [debug] [MainThread]: checksum: 6ff0d83c3b46f350064523b4e08d9241403ad71d606ba49c4e670afba3668b39, vars: {}, profile: , target: , version: 1.7.9
+[0m18:43:26.047128 [info ] [MainThread]: Unable to do partial parsing because saved manifest not found. Starting full parse.
+[0m18:43:26.051316 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'partial_parser', 'label': '8b5ec7cf-d907-420c-a99d-3253ebf88c31', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x75872ed8c0b0>]}
+[0m18:43:33.370984 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': '8b5ec7cf-d907-420c-a99d-3253ebf88c31', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x75872e1bb140>]}
+[0m18:43:33.408084 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': '8b5ec7cf-d907-420c-a99d-3253ebf88c31', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x75872d90d4f0>]}
+[0m18:43:33.410194 [info ] [MainThread]: Found 3 models, 4 tests, 1 source, 0 exposures, 0 metrics, 401 macros, 0 groups, 0 semantic models
+[0m18:43:33.413215 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '8b5ec7cf-d907-420c-a99d-3253ebf88c31', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x75872e952ae0>]}
+[0m18:43:33.424603 [info ] [MainThread]: 
+[0m18:43:33.428907 [debug] [MainThread]: Acquiring new postgres connection 'master'
+[0m18:43:33.436159 [debug] [ThreadPool]: Acquiring new postgres connection 'list_crypto_analytics'
+[0m18:43:33.501794 [debug] [ThreadPool]: Using postgres connection "list_crypto_analytics"
+[0m18:43:33.505229 [debug] [ThreadPool]: On list_crypto_analytics: /* {"app": "dbt", "dbt_version": "1.7.9", "profile_name": "crypto_postgres", "target_name": "dev", "connection_name": "list_crypto_analytics"} */
+
+    select distinct nspname from pg_namespace
+  
+[0m18:43:33.507686 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m18:43:33.552258 [debug] [ThreadPool]: SQL status: SELECT 5 in 0.0 seconds
+[0m18:43:33.559601 [debug] [ThreadPool]: On list_crypto_analytics: Close
+[0m18:43:33.568063 [debug] [ThreadPool]: Re-using an available connection from the pool (formerly list_crypto_analytics, now create_crypto_analytics_analytics)
+[0m18:43:33.574959 [debug] [ThreadPool]: Creating schema "database: "crypto_analytics"
+schema: "analytics"
+"
+[0m18:43:33.613838 [debug] [ThreadPool]: Using postgres connection "create_crypto_analytics_analytics"
+[0m18:43:33.616299 [debug] [ThreadPool]: On create_crypto_analytics_analytics: BEGIN
+[0m18:43:33.619680 [debug] [ThreadPool]: Opening a new connection, currently in state closed
+[0m18:43:33.654408 [debug] [ThreadPool]: SQL status: BEGIN in 0.0 seconds
+[0m18:43:33.658820 [debug] [ThreadPool]: Using postgres connection "create_crypto_analytics_analytics"
+[0m18:43:33.662236 [debug] [ThreadPool]: On create_crypto_analytics_analytics: /* {"app": "dbt", "dbt_version": "1.7.9", "profile_name": "crypto_postgres", "target_name": "dev", "connection_name": "create_crypto_analytics_analytics"} */
+create schema if not exists "analytics"
+[0m18:43:33.670102 [debug] [ThreadPool]: SQL status: CREATE SCHEMA in 0.0 seconds
+[0m18:43:33.677334 [debug] [ThreadPool]: On create_crypto_analytics_analytics: COMMIT
+[0m18:43:33.679262 [debug] [ThreadPool]: Using postgres connection "create_crypto_analytics_analytics"
+[0m18:43:33.681129 [debug] [ThreadPool]: On create_crypto_analytics_analytics: COMMIT
+[0m18:43:33.689849 [debug] [ThreadPool]: SQL status: COMMIT in 0.0 seconds
+[0m18:43:33.692148 [debug] [ThreadPool]: On create_crypto_analytics_analytics: Close
+[0m18:43:33.704720 [debug] [ThreadPool]: Re-using an available connection from the pool (formerly create_crypto_analytics_analytics, now list_crypto_analytics_analytics)
+[0m18:43:33.732004 [debug] [ThreadPool]: Using postgres connection "list_crypto_analytics_analytics"
+[0m18:43:33.735254 [debug] [ThreadPool]: On list_crypto_analytics_analytics: BEGIN
+[0m18:43:33.737395 [debug] [ThreadPool]: Opening a new connection, currently in state closed
+[0m18:43:33.774019 [debug] [ThreadPool]: SQL status: BEGIN in 0.0 seconds
+[0m18:43:33.775937 [debug] [ThreadPool]: Using postgres connection "list_crypto_analytics_analytics"
+[0m18:43:33.777872 [debug] [ThreadPool]: On list_crypto_analytics_analytics: /* {"app": "dbt", "dbt_version": "1.7.9", "profile_name": "crypto_postgres", "target_name": "dev", "connection_name": "list_crypto_analytics_analytics"} */
+select
+      'crypto_analytics' as database,
+      tablename as name,
+      schemaname as schema,
+      'table' as type
+    from pg_tables
+    where schemaname ilike 'analytics'
+    union all
+    select
+      'crypto_analytics' as database,
+      viewname as name,
+      schemaname as schema,
+      'view' as type
+    from pg_views
+    where schemaname ilike 'analytics'
+    union all
+    select
+      'crypto_analytics' as database,
+      matviewname as name,
+      schemaname as schema,
+      'materialized_view' as type
+    from pg_matviews
+    where schemaname ilike 'analytics'
+  
+[0m18:43:33.793413 [debug] [ThreadPool]: SQL status: SELECT 0 in 0.0 seconds
+[0m18:43:33.799220 [debug] [ThreadPool]: On list_crypto_analytics_analytics: ROLLBACK
+[0m18:43:33.803033 [debug] [ThreadPool]: On list_crypto_analytics_analytics: Close
+[0m18:43:33.825653 [debug] [MainThread]: Using postgres connection "master"
+[0m18:43:33.827656 [debug] [MainThread]: On master: BEGIN
+[0m18:43:33.829234 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m18:43:33.863522 [debug] [MainThread]: SQL status: BEGIN in 0.0 seconds
+[0m18:43:33.867146 [debug] [MainThread]: Using postgres connection "master"
+[0m18:43:33.870263 [debug] [MainThread]: On master: /* {"app": "dbt", "dbt_version": "1.7.9", "profile_name": "crypto_postgres", "target_name": "dev", "connection_name": "master"} */
+with relation as (
+        select
+            pg_rewrite.ev_class as class,
+            pg_rewrite.oid as id
+        from pg_rewrite
+    ),
+    class as (
+        select
+            oid as id,
+            relname as name,
+            relnamespace as schema,
+            relkind as kind
+        from pg_class
+    ),
+    dependency as (
+        select distinct
+            pg_depend.objid as id,
+            pg_depend.refobjid as ref
+        from pg_depend
+    ),
+    schema as (
+        select
+            pg_namespace.oid as id,
+            pg_namespace.nspname as name
+        from pg_namespace
+        where nspname != 'information_schema' and nspname not like 'pg\_%'
+    ),
+    referenced as (
+        select
+            relation.id AS id,
+            referenced_class.name ,
+            referenced_class.schema ,
+            referenced_class.kind
+        from relation
+        join class as referenced_class on relation.class=referenced_class.id
+        where referenced_class.kind in ('r', 'v', 'm')
+    ),
+    relationships as (
+        select
+            referenced.name as referenced_name,
+            referenced.schema as referenced_schema_id,
+            dependent_class.name as dependent_name,
+            dependent_class.schema as dependent_schema_id,
+            referenced.kind as kind
+        from referenced
+        join dependency on referenced.id=dependency.id
+        join class as dependent_class on dependency.ref=dependent_class.id
+        where
+            (referenced.name != dependent_class.name or
+             referenced.schema != dependent_class.schema)
+    )
+
+    select
+        referenced_schema.name as referenced_schema,
+        relationships.referenced_name as referenced_name,
+        dependent_schema.name as dependent_schema,
+        relationships.dependent_name as dependent_name
+    from relationships
+    join schema as dependent_schema on relationships.dependent_schema_id=dependent_schema.id
+    join schema as referenced_schema on relationships.referenced_schema_id=referenced_schema.id
+    group by referenced_schema, referenced_name, dependent_schema, dependent_name
+    order by referenced_schema, referenced_name, dependent_schema, dependent_name;
+[0m18:43:33.895502 [debug] [MainThread]: SQL status: SELECT 0 in 0.0 seconds
+[0m18:43:33.903950 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '8b5ec7cf-d907-420c-a99d-3253ebf88c31', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x75872d98f0e0>]}
+[0m18:43:33.906728 [debug] [MainThread]: On master: ROLLBACK
+[0m18:43:33.909784 [debug] [MainThread]: Using postgres connection "master"
+[0m18:43:33.912092 [debug] [MainThread]: On master: BEGIN
+[0m18:43:33.916347 [debug] [MainThread]: SQL status: BEGIN in 0.0 seconds
+[0m18:43:33.919481 [debug] [MainThread]: On master: COMMIT
+[0m18:43:33.921956 [debug] [MainThread]: Using postgres connection "master"
+[0m18:43:33.924895 [debug] [MainThread]: On master: COMMIT
+[0m18:43:33.928855 [debug] [MainThread]: SQL status: COMMIT in 0.0 seconds
+[0m18:43:33.932241 [debug] [MainThread]: On master: Close
+[0m18:43:33.947282 [info ] [MainThread]: Concurrency: 4 threads (target='dev')
+[0m18:43:33.950854 [info ] [MainThread]: 
+[0m18:43:33.977214 [debug] [Thread-1 (]: Began running node model.crypto_dbt.stg_binance__klines
+[0m18:43:33.981915 [info ] [Thread-1 (]: 1 of 3 START sql view model analytics.stg_binance__klines ...................... [RUN]
+[0m18:43:33.988634 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly list_crypto_analytics_analytics, now model.crypto_dbt.stg_binance__klines)
+[0m18:43:33.992799 [debug] [Thread-1 (]: Began compiling node model.crypto_dbt.stg_binance__klines
+[0m18:43:34.049351 [debug] [Thread-1 (]: Writing injected SQL for node "model.crypto_dbt.stg_binance__klines"
+[0m18:43:34.056530 [debug] [Thread-1 (]: Timing info for model.crypto_dbt.stg_binance__klines (compile): 18:43:33.995510 => 18:43:34.053930
+[0m18:43:34.060918 [debug] [Thread-1 (]: Began executing node model.crypto_dbt.stg_binance__klines
+[0m18:43:34.345835 [debug] [Thread-1 (]: Writing runtime sql for node "model.crypto_dbt.stg_binance__klines"
+[0m18:43:34.350769 [debug] [Thread-1 (]: Using postgres connection "model.crypto_dbt.stg_binance__klines"
+[0m18:43:34.355130 [debug] [Thread-1 (]: On model.crypto_dbt.stg_binance__klines: BEGIN
+[0m18:43:34.357749 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m18:43:34.393467 [debug] [Thread-1 (]: SQL status: BEGIN in 0.0 seconds
+[0m18:43:34.395456 [debug] [Thread-1 (]: Using postgres connection "model.crypto_dbt.stg_binance__klines"
+[0m18:43:34.397616 [debug] [Thread-1 (]: On model.crypto_dbt.stg_binance__klines: /* {"app": "dbt", "dbt_version": "1.7.9", "profile_name": "crypto_postgres", "target_name": "dev", "node_id": "model.crypto_dbt.stg_binance__klines"} */
+
+  create view "crypto_analytics"."analytics"."stg_binance__klines__dbt_tmp"
+    
+    
+  as (
+    
+
+with raw_data as (
+    select * from "crypto_analytics"."raw"."binance_klines_raw"
+)
+
+select
+    symbol,
+    open_time::timestamp as open_time,
+    open::numeric as open_price,
+    high::numeric as high_price,
+    low::numeric as low_price,
+    close::numeric as close_price,
+    volume::numeric as volume,
+    close_time::timestamp as close_time,
+    quote_asset_volume::numeric as quote_volume,
+    number_of_trades::int as trades_count,
+    taker_buy_base_asset_volume::numeric as taker_buy_base_volume,
+    taker_buy_quote_asset_volume::numeric as taker_buy_quote_volume,
+    extracted_at::timestamp as extracted_at
+from raw_data
+  );
+[0m18:43:34.410128 [debug] [Thread-1 (]: SQL status: CREATE VIEW in 0.0 seconds
+[0m18:43:34.446243 [debug] [Thread-1 (]: Using postgres connection "model.crypto_dbt.stg_binance__klines"
+[0m18:43:34.449162 [debug] [Thread-1 (]: On model.crypto_dbt.stg_binance__klines: /* {"app": "dbt", "dbt_version": "1.7.9", "profile_name": "crypto_postgres", "target_name": "dev", "node_id": "model.crypto_dbt.stg_binance__klines"} */
+alter table "crypto_analytics"."analytics"."stg_binance__klines__dbt_tmp" rename to "stg_binance__klines"
+[0m18:43:34.454544 [debug] [Thread-1 (]: SQL status: ALTER TABLE in 0.0 seconds
+[0m18:43:34.541509 [debug] [Thread-1 (]: On model.crypto_dbt.stg_binance__klines: COMMIT
+[0m18:43:34.543957 [debug] [Thread-1 (]: Using postgres connection "model.crypto_dbt.stg_binance__klines"
+[0m18:43:34.546646 [debug] [Thread-1 (]: On model.crypto_dbt.stg_binance__klines: COMMIT
+[0m18:43:34.555781 [debug] [Thread-1 (]: SQL status: COMMIT in 0.0 seconds
+[0m18:43:34.789702 [debug] [Thread-1 (]: Applying DROP to: "crypto_analytics"."analytics"."stg_binance__klines__dbt_backup"
+[0m18:43:34.818986 [debug] [Thread-1 (]: Using postgres connection "model.crypto_dbt.stg_binance__klines"
+[0m18:43:34.822147 [debug] [Thread-1 (]: On model.crypto_dbt.stg_binance__klines: /* {"app": "dbt", "dbt_version": "1.7.9", "profile_name": "crypto_postgres", "target_name": "dev", "node_id": "model.crypto_dbt.stg_binance__klines"} */
+drop view if exists "crypto_analytics"."analytics"."stg_binance__klines__dbt_backup" cascade
+[0m18:43:34.825204 [debug] [Thread-1 (]: SQL status: DROP VIEW in 0.0 seconds
+[0m18:43:34.832841 [debug] [Thread-1 (]: Timing info for model.crypto_dbt.stg_binance__klines (execute): 18:43:34.063453 => 18:43:34.831254
+[0m18:43:34.837078 [debug] [Thread-1 (]: On model.crypto_dbt.stg_binance__klines: Close
+[0m18:43:34.842986 [debug] [Thread-1 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '8b5ec7cf-d907-420c-a99d-3253ebf88c31', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x75872d9ee7e0>]}
+[0m18:43:34.849308 [info ] [Thread-1 (]: 1 of 3 OK created sql view model analytics.stg_binance__klines ................. [[32mCREATE VIEW[0m in 0.86s]
+[0m18:43:34.854970 [debug] [Thread-1 (]: Finished running node model.crypto_dbt.stg_binance__klines
+[0m18:43:34.861504 [debug] [Thread-3 (]: Began running node model.crypto_dbt.mart_crypto_daily_metrics
+[0m18:43:34.863586 [debug] [Thread-4 (]: Began running node model.crypto_dbt.mart_crypto_moving_averages
+[0m18:43:34.867811 [info ] [Thread-3 (]: 2 of 3 START sql table model analytics.mart_crypto_daily_metrics ............... [RUN]
+[0m18:43:34.872468 [info ] [Thread-4 (]: 3 of 3 START sql table model analytics.mart_crypto_moving_averages ............. [RUN]
+[0m18:43:34.879885 [debug] [Thread-3 (]: Acquiring new postgres connection 'model.crypto_dbt.mart_crypto_daily_metrics'
+[0m18:43:34.892746 [debug] [Thread-4 (]: Acquiring new postgres connection 'model.crypto_dbt.mart_crypto_moving_averages'
+[0m18:43:34.896848 [debug] [Thread-3 (]: Began compiling node model.crypto_dbt.mart_crypto_daily_metrics
+[0m18:43:34.901702 [debug] [Thread-4 (]: Began compiling node model.crypto_dbt.mart_crypto_moving_averages
+[0m18:43:34.933640 [debug] [Thread-3 (]: Writing injected SQL for node "model.crypto_dbt.mart_crypto_daily_metrics"
+[0m18:43:34.943634 [debug] [Thread-4 (]: Writing injected SQL for node "model.crypto_dbt.mart_crypto_moving_averages"
+[0m18:43:34.947484 [debug] [Thread-3 (]: Timing info for model.crypto_dbt.mart_crypto_daily_metrics (compile): 18:43:34.905599 => 18:43:34.946099
+[0m18:43:34.952616 [debug] [Thread-3 (]: Began executing node model.crypto_dbt.mart_crypto_daily_metrics
+[0m18:43:34.957378 [debug] [Thread-4 (]: Timing info for model.crypto_dbt.mart_crypto_moving_averages (compile): 18:43:34.915065 => 18:43:34.954990
+[0m18:43:34.966915 [debug] [Thread-4 (]: Began executing node model.crypto_dbt.mart_crypto_moving_averages
+[0m18:43:35.323896 [debug] [Thread-3 (]: Writing runtime sql for node "model.crypto_dbt.mart_crypto_daily_metrics"
+[0m18:43:35.333792 [debug] [Thread-4 (]: Writing runtime sql for node "model.crypto_dbt.mart_crypto_moving_averages"
+[0m18:43:35.338486 [debug] [Thread-3 (]: Using postgres connection "model.crypto_dbt.mart_crypto_daily_metrics"
+[0m18:43:35.340921 [debug] [Thread-3 (]: On model.crypto_dbt.mart_crypto_daily_metrics: BEGIN
+[0m18:43:35.342967 [debug] [Thread-4 (]: Using postgres connection "model.crypto_dbt.mart_crypto_moving_averages"
+[0m18:43:35.345029 [debug] [Thread-3 (]: Opening a new connection, currently in state init
+[0m18:43:35.347615 [debug] [Thread-4 (]: On model.crypto_dbt.mart_crypto_moving_averages: BEGIN
+[0m18:43:35.353389 [debug] [Thread-4 (]: Opening a new connection, currently in state init
+[0m18:43:35.397632 [debug] [Thread-3 (]: SQL status: BEGIN in 0.0 seconds
+[0m18:43:35.401489 [debug] [Thread-4 (]: SQL status: BEGIN in 0.0 seconds
+[0m18:43:35.404759 [debug] [Thread-3 (]: Using postgres connection "model.crypto_dbt.mart_crypto_daily_metrics"
+[0m18:43:35.407674 [debug] [Thread-4 (]: Using postgres connection "model.crypto_dbt.mart_crypto_moving_averages"
+[0m18:43:35.409707 [debug] [Thread-3 (]: On model.crypto_dbt.mart_crypto_daily_metrics: /* {"app": "dbt", "dbt_version": "1.7.9", "profile_name": "crypto_postgres", "target_name": "dev", "node_id": "model.crypto_dbt.mart_crypto_daily_metrics"} */
+
+  
+    
+
+  create  table "crypto_analytics"."analytics"."mart_crypto_daily_metrics__dbt_tmp"
+  
+  
+    as
+  
+  (
+    
+
+with staging as (
+    select * from "crypto_analytics"."analytics"."stg_binance__klines"
+)
+
+select
+    symbol,
+    date_trunc('day', open_time) as trade_date,
+    min(open_price) as daily_low_open,
+    max(high_price) as daily_high,
+    min(low_price) as daily_low,
+    sum(volume) as total_volume,
+    sum(trades_count) as total_trades
+from staging
+group by 1, 2
+order by 2 desc, 1
+  );
+  
+[0m18:43:35.417985 [debug] [Thread-4 (]: On model.crypto_dbt.mart_crypto_moving_averages: /* {"app": "dbt", "dbt_version": "1.7.9", "profile_name": "crypto_postgres", "target_name": "dev", "node_id": "model.crypto_dbt.mart_crypto_moving_averages"} */
+
+  
+    
+
+  create  table "crypto_analytics"."analytics"."mart_crypto_moving_averages__dbt_tmp"
+  
+  
+    as
+  
+  (
+    
+
+with daily_close as (
+    select
+        symbol,
+        date_trunc('day', close_time) as trade_date,
+        -- get the last close price of the day
+        (array_agg(close_price order by close_time desc))[1] as close_price
+    from "crypto_analytics"."analytics"."stg_binance__klines"
+    group by 1, 2
+)
+
+select
+    symbol,
+    trade_date,
+    close_price,
+    avg(close_price) over (
+        partition by symbol 
+        order by trade_date 
+        rows between 6 preceding and current row
+    ) as ma_7d,
+    avg(close_price) over (
+        partition by symbol 
+        order by trade_date 
+        rows between 29 preceding and current row
+    ) as ma_30d
+from daily_close
+order by trade_date desc, symbol
+  );
+  
+[0m18:43:35.476838 [debug] [Thread-3 (]: SQL status: SELECT 1000 in 0.0 seconds
+[0m18:43:35.479799 [debug] [Thread-4 (]: SQL status: SELECT 1000 in 0.0 seconds
+[0m18:43:35.496279 [debug] [Thread-3 (]: Using postgres connection "model.crypto_dbt.mart_crypto_daily_metrics"
+[0m18:43:35.509515 [debug] [Thread-3 (]: On model.crypto_dbt.mart_crypto_daily_metrics: /* {"app": "dbt", "dbt_version": "1.7.9", "profile_name": "crypto_postgres", "target_name": "dev", "node_id": "model.crypto_dbt.mart_crypto_daily_metrics"} */
+alter table "crypto_analytics"."analytics"."mart_crypto_daily_metrics__dbt_tmp" rename to "mart_crypto_daily_metrics"
+[0m18:43:35.514597 [debug] [Thread-4 (]: Using postgres connection "model.crypto_dbt.mart_crypto_moving_averages"
+[0m18:43:35.519190 [debug] [Thread-4 (]: On model.crypto_dbt.mart_crypto_moving_averages: /* {"app": "dbt", "dbt_version": "1.7.9", "profile_name": "crypto_postgres", "target_name": "dev", "node_id": "model.crypto_dbt.mart_crypto_moving_averages"} */
+alter table "crypto_analytics"."analytics"."mart_crypto_moving_averages__dbt_tmp" rename to "mart_crypto_moving_averages"
+[0m18:43:35.522471 [debug] [Thread-3 (]: SQL status: ALTER TABLE in 0.0 seconds
+[0m18:43:35.534085 [debug] [Thread-4 (]: SQL status: ALTER TABLE in 0.0 seconds
+[0m18:43:35.555985 [debug] [Thread-3 (]: On model.crypto_dbt.mart_crypto_daily_metrics: COMMIT
+[0m18:43:35.565527 [debug] [Thread-4 (]: On model.crypto_dbt.mart_crypto_moving_averages: COMMIT
+[0m18:43:35.570087 [debug] [Thread-3 (]: Using postgres connection "model.crypto_dbt.mart_crypto_daily_metrics"
+[0m18:43:35.573289 [debug] [Thread-4 (]: Using postgres connection "model.crypto_dbt.mart_crypto_moving_averages"
+[0m18:43:35.575930 [debug] [Thread-3 (]: On model.crypto_dbt.mart_crypto_daily_metrics: COMMIT
+[0m18:43:35.578380 [debug] [Thread-4 (]: On model.crypto_dbt.mart_crypto_moving_averages: COMMIT
+[0m18:43:35.587933 [debug] [Thread-3 (]: SQL status: COMMIT in 0.0 seconds
+[0m18:43:35.591451 [debug] [Thread-4 (]: SQL status: COMMIT in 0.0 seconds
+[0m18:43:35.613426 [debug] [Thread-3 (]: Applying DROP to: "crypto_analytics"."analytics"."mart_crypto_daily_metrics__dbt_backup"
+[0m18:43:35.628729 [debug] [Thread-4 (]: Applying DROP to: "crypto_analytics"."analytics"."mart_crypto_moving_averages__dbt_backup"
+[0m18:43:35.682873 [debug] [Thread-3 (]: Using postgres connection "model.crypto_dbt.mart_crypto_daily_metrics"
+[0m18:43:35.689622 [debug] [Thread-3 (]: On model.crypto_dbt.mart_crypto_daily_metrics: /* {"app": "dbt", "dbt_version": "1.7.9", "profile_name": "crypto_postgres", "target_name": "dev", "node_id": "model.crypto_dbt.mart_crypto_daily_metrics"} */
+drop table if exists "crypto_analytics"."analytics"."mart_crypto_daily_metrics__dbt_backup" cascade
+[0m18:43:35.692164 [debug] [Thread-4 (]: Using postgres connection "model.crypto_dbt.mart_crypto_moving_averages"
+[0m18:43:35.704046 [debug] [Thread-3 (]: SQL status: DROP TABLE in 0.0 seconds
+[0m18:43:35.697615 [debug] [Thread-4 (]: On model.crypto_dbt.mart_crypto_moving_averages: /* {"app": "dbt", "dbt_version": "1.7.9", "profile_name": "crypto_postgres", "target_name": "dev", "node_id": "model.crypto_dbt.mart_crypto_moving_averages"} */
+drop table if exists "crypto_analytics"."analytics"."mart_crypto_moving_averages__dbt_backup" cascade
+[0m18:43:35.723151 [debug] [Thread-3 (]: Timing info for model.crypto_dbt.mart_crypto_daily_metrics (execute): 18:43:34.959520 => 18:43:35.718648
+[0m18:43:35.725713 [debug] [Thread-3 (]: On model.crypto_dbt.mart_crypto_daily_metrics: Close
+[0m18:43:35.728981 [debug] [Thread-4 (]: SQL status: DROP TABLE in 0.0 seconds
+[0m18:43:35.744145 [debug] [Thread-3 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '8b5ec7cf-d907-420c-a99d-3253ebf88c31', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x75872d9ee8d0>]}
+[0m18:43:35.746021 [debug] [Thread-4 (]: Timing info for model.crypto_dbt.mart_crypto_moving_averages (execute): 18:43:34.980847 => 18:43:35.738989
+[0m18:43:35.755461 [debug] [Thread-4 (]: On model.crypto_dbt.mart_crypto_moving_averages: Close
+[0m18:43:35.751229 [info ] [Thread-3 (]: 2 of 3 OK created sql table model analytics.mart_crypto_daily_metrics .......... [[32mSELECT 1000[0m in 0.87s]
+[0m18:43:35.762937 [debug] [Thread-4 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '8b5ec7cf-d907-420c-a99d-3253ebf88c31', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x75872d9ed910>]}
+[0m18:43:35.769313 [debug] [Thread-3 (]: Finished running node model.crypto_dbt.mart_crypto_daily_metrics
+[0m18:43:35.775859 [info ] [Thread-4 (]: 3 of 3 OK created sql table model analytics.mart_crypto_moving_averages ........ [[32mSELECT 1000[0m in 0.87s]
+[0m18:43:35.785074 [debug] [Thread-4 (]: Finished running node model.crypto_dbt.mart_crypto_moving_averages
+[0m18:43:35.799120 [debug] [MainThread]: Using postgres connection "master"
+[0m18:43:35.803275 [debug] [MainThread]: On master: BEGIN
+[0m18:43:35.806969 [debug] [MainThread]: Opening a new connection, currently in state closed
+[0m18:43:35.854788 [debug] [MainThread]: SQL status: BEGIN in 0.0 seconds
+[0m18:43:35.863661 [debug] [MainThread]: On master: COMMIT
+[0m18:43:35.868578 [debug] [MainThread]: Using postgres connection "master"
+[0m18:43:35.875694 [debug] [MainThread]: On master: COMMIT
+[0m18:43:35.883831 [debug] [MainThread]: SQL status: COMMIT in 0.0 seconds
+[0m18:43:35.892019 [debug] [MainThread]: On master: Close
+[0m18:43:35.900222 [debug] [MainThread]: Connection 'master' was properly closed.
+[0m18:43:35.905938 [debug] [MainThread]: Connection 'model.crypto_dbt.stg_binance__klines' was properly closed.
+[0m18:43:35.908901 [debug] [MainThread]: Connection 'model.crypto_dbt.mart_crypto_daily_metrics' was properly closed.
+[0m18:43:35.912125 [debug] [MainThread]: Connection 'model.crypto_dbt.mart_crypto_moving_averages' was properly closed.
+[0m18:43:35.915773 [info ] [MainThread]: 
+[0m18:43:35.919426 [info ] [MainThread]: Finished running 1 view model, 2 table models in 0 hours 0 minutes and 2.49 seconds (2.49s).
+[0m18:43:35.927802 [debug] [MainThread]: Command end result
+[0m18:43:35.979894 [info ] [MainThread]: 
+[0m18:43:35.983816 [info ] [MainThread]: [32mCompleted successfully[0m
+[0m18:43:35.987304 [info ] [MainThread]: 
+[0m18:43:35.990907 [info ] [MainThread]: Done. PASS=3 WARN=0 ERROR=0 SKIP=0 TOTAL=3
+[0m18:43:35.996351 [debug] [MainThread]: Resource report: {"command_name": "run", "command_success": true, "command_wall_clock_time": 12.32953, "process_user_time": 23.716604, "process_kernel_time": 0.705139, "process_mem_max_rss": "130396", "process_in_blocks": "136", "process_out_blocks": "2504"}
+[0m18:43:36.000345 [debug] [MainThread]: Command `dbt run` succeeded at 18:43:35.999213 after 12.33 seconds
+[0m18:43:36.003493 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x75872f97c8c0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x75872f9555b0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x75872e117aa0>]}
+[0m18:43:36.006868 [debug] [MainThread]: Flushing usage events
+[0m18:44:00.120039 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x727926f84710>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7279270b9b20>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x727926a62c60>]}
+
+
+============================== 18:44:00.136905 | 6676b031-60fb-41ba-a957-6f73d734f7b1 ==============================
+[0m18:44:00.136905 [info ] [MainThread]: Running with dbt=1.7.9
+[0m18:44:00.141892 [debug] [MainThread]: running dbt with arguments {'quiet': 'False', 'target_path': 'None', 'indirect_selection': 'eager', 'use_colors': 'True', 'warn_error_options': 'WarnErrorOptions(include=[], exclude=[])', 'log_cache_events': 'False', 'no_print': 'None', 'send_anonymous_usage_stats': 'True', 'log_path': '/home/gideon/crypto-analytics-pipeline/dbt_crypto/logs', 'write_json': 'True', 'static_parser': 'True', 'profiles_dir': '.', 'version_check': 'True', 'invocation_command': 'dbt test', 'introspect': 'True', 'cache_selected_only': 'False', 'printer_width': '80', 'debug': 'False', 'warn_error': 'None', 'use_experimental_parser': 'False', 'log_format': 'default', 'fail_fast': 'False', 'partial_parse': 'True'}
+[0m18:44:01.671662 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': '6676b031-60fb-41ba-a957-6f73d734f7b1', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x727926507bf0>]}
+[0m18:44:02.429140 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': '6676b031-60fb-41ba-a957-6f73d734f7b1', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x727926e7fc20>]}
+[0m18:44:02.436342 [info ] [MainThread]: Registered adapter: postgres=1.7.9
+[0m18:44:02.513503 [debug] [MainThread]: checksum: 6ff0d83c3b46f350064523b4e08d9241403ad71d606ba49c4e670afba3668b39, vars: {}, profile: , target: , version: 1.7.9
+[0m18:44:02.697647 [debug] [MainThread]: Partial parsing enabled: 0 files deleted, 0 files added, 0 files changed.
+[0m18:44:02.704432 [debug] [MainThread]: Partial parsing enabled, no changes found, skipping parsing
+[0m18:44:02.752360 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': '6676b031-60fb-41ba-a957-6f73d734f7b1', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x72792610f890>]}
+[0m18:44:02.817923 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': '6676b031-60fb-41ba-a957-6f73d734f7b1', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x727925d15c70>]}
+[0m18:44:02.823139 [info ] [MainThread]: Found 3 models, 4 tests, 1 source, 0 exposures, 0 metrics, 401 macros, 0 groups, 0 semantic models
+[0m18:44:02.830282 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '6676b031-60fb-41ba-a957-6f73d734f7b1', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x727926eee1e0>]}
+[0m18:44:02.848615 [info ] [MainThread]: 
+[0m18:44:02.858223 [debug] [MainThread]: Acquiring new postgres connection 'master'
+[0m18:44:02.875709 [debug] [ThreadPool]: Acquiring new postgres connection 'list_crypto_analytics_analytics'
+[0m18:44:02.969500 [debug] [ThreadPool]: Using postgres connection "list_crypto_analytics_analytics"
+[0m18:44:02.974349 [debug] [ThreadPool]: On list_crypto_analytics_analytics: BEGIN
+[0m18:44:02.978959 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m18:44:03.042177 [debug] [ThreadPool]: SQL status: BEGIN in 0.0 seconds
+[0m18:44:03.047379 [debug] [ThreadPool]: Using postgres connection "list_crypto_analytics_analytics"
+[0m18:44:03.054005 [debug] [ThreadPool]: On list_crypto_analytics_analytics: /* {"app": "dbt", "dbt_version": "1.7.9", "profile_name": "crypto_postgres", "target_name": "dev", "connection_name": "list_crypto_analytics_analytics"} */
+select
+      'crypto_analytics' as database,
+      tablename as name,
+      schemaname as schema,
+      'table' as type
+    from pg_tables
+    where schemaname ilike 'analytics'
+    union all
+    select
+      'crypto_analytics' as database,
+      viewname as name,
+      schemaname as schema,
+      'view' as type
+    from pg_views
+    where schemaname ilike 'analytics'
+    union all
+    select
+      'crypto_analytics' as database,
+      matviewname as name,
+      schemaname as schema,
+      'materialized_view' as type
+    from pg_matviews
+    where schemaname ilike 'analytics'
+  
+[0m18:44:03.082084 [debug] [ThreadPool]: SQL status: SELECT 3 in 0.0 seconds
+[0m18:44:03.096174 [debug] [ThreadPool]: On list_crypto_analytics_analytics: ROLLBACK
+[0m18:44:03.100857 [debug] [ThreadPool]: On list_crypto_analytics_analytics: Close
+[0m18:44:03.147304 [debug] [MainThread]: Using postgres connection "master"
+[0m18:44:03.152014 [debug] [MainThread]: On master: BEGIN
+[0m18:44:03.157724 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m18:44:03.213178 [debug] [MainThread]: SQL status: BEGIN in 0.0 seconds
+[0m18:44:03.217217 [debug] [MainThread]: Using postgres connection "master"
+[0m18:44:03.221841 [debug] [MainThread]: On master: /* {"app": "dbt", "dbt_version": "1.7.9", "profile_name": "crypto_postgres", "target_name": "dev", "connection_name": "master"} */
+with relation as (
+        select
+            pg_rewrite.ev_class as class,
+            pg_rewrite.oid as id
+        from pg_rewrite
+    ),
+    class as (
+        select
+            oid as id,
+            relname as name,
+            relnamespace as schema,
+            relkind as kind
+        from pg_class
+    ),
+    dependency as (
+        select distinct
+            pg_depend.objid as id,
+            pg_depend.refobjid as ref
+        from pg_depend
+    ),
+    schema as (
+        select
+            pg_namespace.oid as id,
+            pg_namespace.nspname as name
+        from pg_namespace
+        where nspname != 'information_schema' and nspname not like 'pg\_%'
+    ),
+    referenced as (
+        select
+            relation.id AS id,
+            referenced_class.name ,
+            referenced_class.schema ,
+            referenced_class.kind
+        from relation
+        join class as referenced_class on relation.class=referenced_class.id
+        where referenced_class.kind in ('r', 'v', 'm')
+    ),
+    relationships as (
+        select
+            referenced.name as referenced_name,
+            referenced.schema as referenced_schema_id,
+            dependent_class.name as dependent_name,
+            dependent_class.schema as dependent_schema_id,
+            referenced.kind as kind
+        from referenced
+        join dependency on referenced.id=dependency.id
+        join class as dependent_class on dependency.ref=dependent_class.id
+        where
+            (referenced.name != dependent_class.name or
+             referenced.schema != dependent_class.schema)
+    )
+
+    select
+        referenced_schema.name as referenced_schema,
+        relationships.referenced_name as referenced_name,
+        dependent_schema.name as dependent_schema,
+        relationships.dependent_name as dependent_name
+    from relationships
+    join schema as dependent_schema on relationships.dependent_schema_id=dependent_schema.id
+    join schema as referenced_schema on relationships.referenced_schema_id=referenced_schema.id
+    group by referenced_schema, referenced_name, dependent_schema, dependent_name
+    order by referenced_schema, referenced_name, dependent_schema, dependent_name;
+[0m18:44:03.251684 [debug] [MainThread]: SQL status: SELECT 1 in 0.0 seconds
+[0m18:44:03.261908 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '6676b031-60fb-41ba-a957-6f73d734f7b1', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x727925d6a5d0>]}
+[0m18:44:03.266700 [debug] [MainThread]: On master: ROLLBACK
+[0m18:44:03.272087 [debug] [MainThread]: Using postgres connection "master"
+[0m18:44:03.276108 [debug] [MainThread]: On master: BEGIN
+[0m18:44:03.282348 [debug] [MainThread]: SQL status: BEGIN in 0.0 seconds
+[0m18:44:03.286424 [debug] [MainThread]: On master: COMMIT
+[0m18:44:03.290291 [debug] [MainThread]: Using postgres connection "master"
+[0m18:44:03.294160 [debug] [MainThread]: On master: COMMIT
+[0m18:44:03.299381 [debug] [MainThread]: SQL status: COMMIT in 0.0 seconds
+[0m18:44:03.305472 [debug] [MainThread]: On master: Close
+[0m18:44:03.317993 [info ] [MainThread]: Concurrency: 4 threads (target='dev')
+[0m18:44:03.327169 [info ] [MainThread]: 
+[0m18:44:03.351459 [debug] [Thread-1 (]: Began running node test.crypto_dbt.not_null_mart_crypto_daily_metrics_symbol.498a3a709a
+[0m18:44:03.360639 [debug] [Thread-2 (]: Began running node test.crypto_dbt.not_null_mart_crypto_daily_metrics_trade_date.d1ffd80f83
+[0m18:44:03.372452 [debug] [Thread-4 (]: Began running node test.crypto_dbt.not_null_mart_crypto_moving_averages_trade_date.077110641f
+[0m18:44:03.387115 [debug] [Thread-3 (]: Began running node test.crypto_dbt.not_null_mart_crypto_moving_averages_symbol.ab89266836
+[0m18:44:03.381412 [info ] [Thread-1 (]: 1 of 4 START test not_null_mart_crypto_daily_metrics_symbol .................... [RUN]
+[0m18:44:03.397541 [info ] [Thread-4 (]: 4 of 4 START test not_null_mart_crypto_moving_averages_trade_date .............. [RUN]
+[0m18:44:03.394285 [info ] [Thread-2 (]: 2 of 4 START test not_null_mart_crypto_daily_metrics_trade_date ................ [RUN]
+[0m18:44:03.403296 [info ] [Thread-3 (]: 3 of 4 START test not_null_mart_crypto_moving_averages_symbol .................. [RUN]
+[0m18:44:03.412485 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly list_crypto_analytics_analytics, now test.crypto_dbt.not_null_mart_crypto_daily_metrics_symbol.498a3a709a)
+[0m18:44:03.430842 [debug] [Thread-2 (]: Acquiring new postgres connection 'test.crypto_dbt.not_null_mart_crypto_daily_metrics_trade_date.d1ffd80f83'
+[0m18:44:03.434202 [debug] [Thread-4 (]: Acquiring new postgres connection 'test.crypto_dbt.not_null_mart_crypto_moving_averages_trade_date.077110641f'
+[0m18:44:03.450563 [debug] [Thread-2 (]: Began compiling node test.crypto_dbt.not_null_mart_crypto_daily_metrics_trade_date.d1ffd80f83
+[0m18:44:03.441152 [debug] [Thread-3 (]: Acquiring new postgres connection 'test.crypto_dbt.not_null_mart_crypto_moving_averages_symbol.ab89266836'
+[0m18:44:03.445507 [debug] [Thread-1 (]: Began compiling node test.crypto_dbt.not_null_mart_crypto_daily_metrics_symbol.498a3a709a
+[0m18:44:03.454991 [debug] [Thread-4 (]: Began compiling node test.crypto_dbt.not_null_mart_crypto_moving_averages_trade_date.077110641f
+[0m18:44:03.465811 [debug] [Thread-3 (]: Began compiling node test.crypto_dbt.not_null_mart_crypto_moving_averages_symbol.ab89266836
+[0m18:44:03.840467 [debug] [Thread-1 (]: Writing injected SQL for node "test.crypto_dbt.not_null_mart_crypto_daily_metrics_symbol.498a3a709a"
+[0m18:44:03.846433 [debug] [Thread-4 (]: Writing injected SQL for node "test.crypto_dbt.not_null_mart_crypto_moving_averages_trade_date.077110641f"
+[0m18:44:03.852176 [debug] [Thread-3 (]: Writing injected SQL for node "test.crypto_dbt.not_null_mart_crypto_moving_averages_symbol.ab89266836"
+[0m18:44:03.861458 [debug] [Thread-1 (]: Timing info for test.crypto_dbt.not_null_mart_crypto_daily_metrics_symbol.498a3a709a (compile): 18:44:03.477347 => 18:44:03.857263
+[0m18:44:03.870230 [debug] [Thread-4 (]: Timing info for test.crypto_dbt.not_null_mart_crypto_moving_averages_trade_date.077110641f (compile): 18:44:03.490262 => 18:44:03.867225
+[0m18:44:03.895306 [debug] [Thread-1 (]: Began executing node test.crypto_dbt.not_null_mart_crypto_daily_metrics_symbol.498a3a709a
+[0m18:44:03.890153 [debug] [Thread-3 (]: Timing info for test.crypto_dbt.not_null_mart_crypto_moving_averages_symbol.ab89266836 (compile): 18:44:03.506190 => 18:44:03.886929
+[0m18:44:03.901939 [debug] [Thread-4 (]: Began executing node test.crypto_dbt.not_null_mart_crypto_moving_averages_trade_date.077110641f
+[0m18:44:03.916981 [debug] [Thread-2 (]: Writing injected SQL for node "test.crypto_dbt.not_null_mart_crypto_daily_metrics_trade_date.d1ffd80f83"
+[0m18:44:03.945257 [debug] [Thread-3 (]: Began executing node test.crypto_dbt.not_null_mart_crypto_moving_averages_symbol.ab89266836
+[0m18:44:03.961889 [debug] [Thread-2 (]: Timing info for test.crypto_dbt.not_null_mart_crypto_daily_metrics_trade_date.d1ffd80f83 (compile): 18:44:03.458491 => 18:44:03.958575
+[0m18:44:04.049421 [debug] [Thread-2 (]: Began executing node test.crypto_dbt.not_null_mart_crypto_daily_metrics_trade_date.d1ffd80f83
+[0m18:44:04.471239 [debug] [Thread-1 (]: Writing runtime sql for node "test.crypto_dbt.not_null_mart_crypto_daily_metrics_symbol.498a3a709a"
+[0m18:44:04.480405 [debug] [Thread-4 (]: Writing runtime sql for node "test.crypto_dbt.not_null_mart_crypto_moving_averages_trade_date.077110641f"
+[0m18:44:04.498904 [debug] [Thread-1 (]: Using postgres connection "test.crypto_dbt.not_null_mart_crypto_daily_metrics_symbol.498a3a709a"
+[0m18:44:04.483377 [debug] [Thread-3 (]: Writing runtime sql for node "test.crypto_dbt.not_null_mart_crypto_moving_averages_symbol.ab89266836"
+[0m18:44:04.494232 [debug] [Thread-2 (]: Writing runtime sql for node "test.crypto_dbt.not_null_mart_crypto_daily_metrics_trade_date.d1ffd80f83"
+[0m18:44:04.504085 [debug] [Thread-4 (]: Using postgres connection "test.crypto_dbt.not_null_mart_crypto_moving_averages_trade_date.077110641f"
+[0m18:44:04.508332 [debug] [Thread-1 (]: On test.crypto_dbt.not_null_mart_crypto_daily_metrics_symbol.498a3a709a: BEGIN
+[0m18:44:04.513126 [debug] [Thread-3 (]: Using postgres connection "test.crypto_dbt.not_null_mart_crypto_moving_averages_symbol.ab89266836"
+[0m18:44:04.518906 [debug] [Thread-2 (]: Using postgres connection "test.crypto_dbt.not_null_mart_crypto_daily_metrics_trade_date.d1ffd80f83"
+[0m18:44:04.524348 [debug] [Thread-4 (]: On test.crypto_dbt.not_null_mart_crypto_moving_averages_trade_date.077110641f: BEGIN
+[0m18:44:04.532624 [debug] [Thread-3 (]: On test.crypto_dbt.not_null_mart_crypto_moving_averages_symbol.ab89266836: BEGIN
+[0m18:44:04.541514 [debug] [Thread-4 (]: Opening a new connection, currently in state init
+[0m18:44:04.528466 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m18:44:04.537181 [debug] [Thread-2 (]: On test.crypto_dbt.not_null_mart_crypto_daily_metrics_trade_date.d1ffd80f83: BEGIN
+[0m18:44:04.545820 [debug] [Thread-3 (]: Opening a new connection, currently in state init
+[0m18:44:04.558364 [debug] [Thread-2 (]: Opening a new connection, currently in state init
+[0m18:44:04.684174 [debug] [Thread-1 (]: SQL status: BEGIN in 0.0 seconds
+[0m18:44:04.712231 [debug] [Thread-4 (]: SQL status: BEGIN in 0.0 seconds
+[0m18:44:04.707094 [debug] [Thread-1 (]: Using postgres connection "test.crypto_dbt.not_null_mart_crypto_daily_metrics_symbol.498a3a709a"
+[0m18:44:04.717594 [debug] [Thread-2 (]: SQL status: BEGIN in 0.0 seconds
+[0m18:44:04.723493 [debug] [Thread-4 (]: Using postgres connection "test.crypto_dbt.not_null_mart_crypto_moving_averages_trade_date.077110641f"
+[0m18:44:04.728817 [debug] [Thread-3 (]: SQL status: BEGIN in 0.0 seconds
+[0m18:44:04.733276 [debug] [Thread-1 (]: On test.crypto_dbt.not_null_mart_crypto_daily_metrics_symbol.498a3a709a: /* {"app": "dbt", "dbt_version": "1.7.9", "profile_name": "crypto_postgres", "target_name": "dev", "node_id": "test.crypto_dbt.not_null_mart_crypto_daily_metrics_symbol.498a3a709a"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select symbol
+from "crypto_analytics"."analytics"."mart_crypto_daily_metrics"
+where symbol is null
+
+
+
+      
+    ) dbt_internal_test
+[0m18:44:04.738207 [debug] [Thread-2 (]: Using postgres connection "test.crypto_dbt.not_null_mart_crypto_daily_metrics_trade_date.d1ffd80f83"
+[0m18:44:04.747475 [debug] [Thread-3 (]: Using postgres connection "test.crypto_dbt.not_null_mart_crypto_moving_averages_symbol.ab89266836"
+[0m18:44:04.742402 [debug] [Thread-4 (]: On test.crypto_dbt.not_null_mart_crypto_moving_averages_trade_date.077110641f: /* {"app": "dbt", "dbt_version": "1.7.9", "profile_name": "crypto_postgres", "target_name": "dev", "node_id": "test.crypto_dbt.not_null_mart_crypto_moving_averages_trade_date.077110641f"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select trade_date
+from "crypto_analytics"."analytics"."mart_crypto_moving_averages"
+where trade_date is null
+
+
+
+      
+    ) dbt_internal_test
+[0m18:44:04.753031 [debug] [Thread-2 (]: On test.crypto_dbt.not_null_mart_crypto_daily_metrics_trade_date.d1ffd80f83: /* {"app": "dbt", "dbt_version": "1.7.9", "profile_name": "crypto_postgres", "target_name": "dev", "node_id": "test.crypto_dbt.not_null_mart_crypto_daily_metrics_trade_date.d1ffd80f83"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select trade_date
+from "crypto_analytics"."analytics"."mart_crypto_daily_metrics"
+where trade_date is null
+
+
+
+      
+    ) dbt_internal_test
+[0m18:44:04.758584 [debug] [Thread-3 (]: On test.crypto_dbt.not_null_mart_crypto_moving_averages_symbol.ab89266836: /* {"app": "dbt", "dbt_version": "1.7.9", "profile_name": "crypto_postgres", "target_name": "dev", "node_id": "test.crypto_dbt.not_null_mart_crypto_moving_averages_symbol.ab89266836"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select symbol
+from "crypto_analytics"."analytics"."mart_crypto_moving_averages"
+where symbol is null
+
+
+
+      
+    ) dbt_internal_test
+[0m18:44:04.763364 [debug] [Thread-1 (]: SQL status: SELECT 1 in 0.0 seconds
+[0m18:44:04.772471 [debug] [Thread-4 (]: SQL status: SELECT 1 in 0.0 seconds
+[0m18:44:04.777084 [debug] [Thread-2 (]: SQL status: SELECT 1 in 0.0 seconds
+[0m18:44:04.780944 [debug] [Thread-3 (]: SQL status: SELECT 1 in 0.0 seconds
+[0m18:44:04.809501 [debug] [Thread-1 (]: Timing info for test.crypto_dbt.not_null_mart_crypto_daily_metrics_symbol.498a3a709a (execute): 18:44:03.919411 => 18:44:04.807672
+[0m18:44:04.821876 [debug] [Thread-1 (]: On test.crypto_dbt.not_null_mart_crypto_daily_metrics_symbol.498a3a709a: ROLLBACK
+[0m18:44:04.830168 [debug] [Thread-4 (]: Timing info for test.crypto_dbt.not_null_mart_crypto_moving_averages_trade_date.077110641f (execute): 18:44:03.950101 => 18:44:04.827885
+[0m18:44:04.841958 [debug] [Thread-3 (]: Timing info for test.crypto_dbt.not_null_mart_crypto_moving_averages_symbol.ab89266836 (execute): 18:44:03.965210 => 18:44:04.839658
+[0m18:44:04.846640 [debug] [Thread-4 (]: On test.crypto_dbt.not_null_mart_crypto_moving_averages_trade_date.077110641f: ROLLBACK
+[0m18:44:04.836775 [debug] [Thread-2 (]: Timing info for test.crypto_dbt.not_null_mart_crypto_daily_metrics_trade_date.d1ffd80f83 (execute): 18:44:04.090858 => 18:44:04.834538
+[0m18:44:04.855698 [debug] [Thread-3 (]: On test.crypto_dbt.not_null_mart_crypto_moving_averages_symbol.ab89266836: ROLLBACK
+[0m18:44:04.851125 [debug] [Thread-1 (]: On test.crypto_dbt.not_null_mart_crypto_daily_metrics_symbol.498a3a709a: Close
+[0m18:44:04.861309 [debug] [Thread-2 (]: On test.crypto_dbt.not_null_mart_crypto_daily_metrics_trade_date.d1ffd80f83: ROLLBACK
+[0m18:44:04.874607 [debug] [Thread-4 (]: On test.crypto_dbt.not_null_mart_crypto_moving_averages_trade_date.077110641f: Close
+[0m18:44:04.878958 [debug] [Thread-3 (]: On test.crypto_dbt.not_null_mart_crypto_moving_averages_symbol.ab89266836: Close
+[0m18:44:04.872335 [info ] [Thread-1 (]: 1 of 4 PASS not_null_mart_crypto_daily_metrics_symbol .......................... [[32mPASS[0m in 1.46s]
+[0m18:44:04.887512 [debug] [Thread-2 (]: On test.crypto_dbt.not_null_mart_crypto_daily_metrics_trade_date.d1ffd80f83: Close
+[0m18:44:04.914134 [debug] [Thread-1 (]: Finished running node test.crypto_dbt.not_null_mart_crypto_daily_metrics_symbol.498a3a709a
+[0m18:44:04.921589 [info ] [Thread-3 (]: 3 of 4 PASS not_null_mart_crypto_moving_averages_symbol ........................ [[32mPASS[0m in 1.48s]
+[0m18:44:04.902493 [info ] [Thread-4 (]: 4 of 4 PASS not_null_mart_crypto_moving_averages_trade_date .................... [[32mPASS[0m in 1.48s]
+[0m18:44:04.958264 [debug] [Thread-4 (]: Finished running node test.crypto_dbt.not_null_mart_crypto_moving_averages_trade_date.077110641f
+[0m18:44:04.948840 [debug] [Thread-3 (]: Finished running node test.crypto_dbt.not_null_mart_crypto_moving_averages_symbol.ab89266836
+[0m18:44:04.952789 [info ] [Thread-2 (]: 2 of 4 PASS not_null_mart_crypto_daily_metrics_trade_date ...................... [[32mPASS[0m in 1.51s]
+[0m18:44:04.968497 [debug] [Thread-2 (]: Finished running node test.crypto_dbt.not_null_mart_crypto_daily_metrics_trade_date.d1ffd80f83
+[0m18:44:04.979182 [debug] [MainThread]: Using postgres connection "master"
+[0m18:44:04.983641 [debug] [MainThread]: On master: BEGIN
+[0m18:44:04.987339 [debug] [MainThread]: Opening a new connection, currently in state closed
+[0m18:44:05.049371 [debug] [MainThread]: SQL status: BEGIN in 0.0 seconds
+[0m18:44:05.056238 [debug] [MainThread]: On master: COMMIT
+[0m18:44:05.062373 [debug] [MainThread]: Using postgres connection "master"
+[0m18:44:05.066396 [debug] [MainThread]: On master: COMMIT
+[0m18:44:05.071719 [debug] [MainThread]: SQL status: COMMIT in 0.0 seconds
+[0m18:44:05.077970 [debug] [MainThread]: On master: Close
+[0m18:44:05.097870 [debug] [MainThread]: Connection 'master' was properly closed.
+[0m18:44:05.102641 [debug] [MainThread]: Connection 'test.crypto_dbt.not_null_mart_crypto_daily_metrics_symbol.498a3a709a' was properly closed.
+[0m18:44:05.106791 [debug] [MainThread]: Connection 'test.crypto_dbt.not_null_mart_crypto_moving_averages_trade_date.077110641f' was properly closed.
+[0m18:44:05.110708 [debug] [MainThread]: Connection 'test.crypto_dbt.not_null_mart_crypto_daily_metrics_trade_date.d1ffd80f83' was properly closed.
+[0m18:44:05.115236 [debug] [MainThread]: Connection 'test.crypto_dbt.not_null_mart_crypto_moving_averages_symbol.ab89266836' was properly closed.
+[0m18:44:05.120968 [info ] [MainThread]: 
+[0m18:44:05.126886 [info ] [MainThread]: Finished running 4 tests in 0 hours 0 minutes and 2.27 seconds (2.27s).
+[0m18:44:05.141668 [debug] [MainThread]: Command end result
+[0m18:44:05.205706 [info ] [MainThread]: 
+[0m18:44:05.213590 [info ] [MainThread]: [32mCompleted successfully[0m
+[0m18:44:05.225060 [info ] [MainThread]: 
+[0m18:44:05.233630 [info ] [MainThread]: Done. PASS=4 WARN=0 ERROR=0 SKIP=0 TOTAL=4
+[0m18:44:05.246166 [debug] [MainThread]: Resource report: {"command_name": "test", "command_success": true, "command_wall_clock_time": 5.620416, "process_user_time": 19.10946, "process_kernel_time": 0.78825, "process_mem_max_rss": "124940", "process_out_blocks": "1720", "process_in_blocks": "0"}
+[0m18:44:05.256488 [debug] [MainThread]: Command `dbt test` succeeded at 18:44:05.255407 after 5.63 seconds
+[0m18:44:05.262914 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x727926d62c00>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x727926e8e1b0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x727925d6a5d0>]}
+[0m18:44:05.268532 [debug] [MainThread]: Flushing usage events
+[0m19:48:07.985300 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7a80ebe62a50>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7a80ec493fb0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7a80ec493890>]}
+
+
+============================== 19:48:08.002147 | 1ccdefee-5a5d-47ad-9bc9-8fc6706fb30a ==============================
+[0m19:48:08.002147 [info ] [MainThread]: Running with dbt=1.7.9
+[0m19:48:08.007621 [debug] [MainThread]: running dbt with arguments {'version_check': 'True', 'use_experimental_parser': 'False', 'printer_width': '80', 'profiles_dir': '.', 'cache_selected_only': 'False', 'indirect_selection': 'eager', 'warn_error_options': 'WarnErrorOptions(include=[], exclude=[])', 'partial_parse': 'True', 'log_path': '/home/gideon/crypto-analytics-pipeline/dbt_crypto/logs', 'write_json': 'True', 'invocation_command': 'dbt run', 'debug': 'False', 'quiet': 'False', 'fail_fast': 'False', 'target_path': 'None', 'log_cache_events': 'False', 'no_print': 'None', 'use_colors': 'True', 'static_parser': 'True', 'send_anonymous_usage_stats': 'True', 'warn_error': 'None', 'introspect': 'True', 'log_format': 'default'}
+[0m19:48:09.926200 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': '1ccdefee-5a5d-47ad-9bc9-8fc6706fb30a', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7a80ebf437a0>]}
+[0m19:48:10.711471 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': '1ccdefee-5a5d-47ad-9bc9-8fc6706fb30a', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7a80ec6f0ce0>]}
+[0m19:48:10.716076 [info ] [MainThread]: Registered adapter: postgres=1.7.9
+[0m19:48:10.779347 [debug] [MainThread]: checksum: 6ff0d83c3b46f350064523b4e08d9241403ad71d606ba49c4e670afba3668b39, vars: {}, profile: , target: , version: 1.7.9
+[0m19:48:10.979399 [debug] [MainThread]: Partial parsing enabled: 0 files deleted, 0 files added, 0 files changed.
+[0m19:48:10.983011 [debug] [MainThread]: Partial parsing enabled, no changes found, skipping parsing
+[0m19:48:11.029619 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': '1ccdefee-5a5d-47ad-9bc9-8fc6706fb30a', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7a80eb563f50>]}
+[0m19:48:11.084989 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': '1ccdefee-5a5d-47ad-9bc9-8fc6706fb30a', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7a80eb125670>]}
+[0m19:48:11.087103 [info ] [MainThread]: Found 3 models, 4 tests, 1 source, 0 exposures, 0 metrics, 401 macros, 0 groups, 0 semantic models
+[0m19:48:11.089661 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '1ccdefee-5a5d-47ad-9bc9-8fc6706fb30a', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7a80eb1241a0>]}
+[0m19:48:11.101932 [info ] [MainThread]: 
+[0m19:48:11.105868 [debug] [MainThread]: Acquiring new postgres connection 'master'
+[0m19:48:11.115122 [debug] [ThreadPool]: Acquiring new postgres connection 'list_crypto_analytics'
+[0m19:48:11.198012 [debug] [ThreadPool]: Using postgres connection "list_crypto_analytics"
+[0m19:48:11.200861 [debug] [ThreadPool]: On list_crypto_analytics: /* {"app": "dbt", "dbt_version": "1.7.9", "profile_name": "crypto_postgres", "target_name": "dev", "connection_name": "list_crypto_analytics"} */
+
+    select distinct nspname from pg_namespace
+  
+[0m19:48:11.203453 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m19:48:11.268098 [debug] [ThreadPool]: SQL status: SELECT 6 in 0.0 seconds
+[0m19:48:11.277955 [debug] [ThreadPool]: On list_crypto_analytics: Close
+[0m19:48:11.303162 [debug] [ThreadPool]: Re-using an available connection from the pool (formerly list_crypto_analytics, now list_crypto_analytics_analytics)
+[0m19:48:11.370925 [debug] [ThreadPool]: Using postgres connection "list_crypto_analytics_analytics"
+[0m19:48:11.375020 [debug] [ThreadPool]: On list_crypto_analytics_analytics: BEGIN
+[0m19:48:11.379113 [debug] [ThreadPool]: Opening a new connection, currently in state closed
+[0m19:48:11.440092 [debug] [ThreadPool]: SQL status: BEGIN in 0.0 seconds
+[0m19:48:11.444174 [debug] [ThreadPool]: Using postgres connection "list_crypto_analytics_analytics"
+[0m19:48:11.447935 [debug] [ThreadPool]: On list_crypto_analytics_analytics: /* {"app": "dbt", "dbt_version": "1.7.9", "profile_name": "crypto_postgres", "target_name": "dev", "connection_name": "list_crypto_analytics_analytics"} */
+select
+      'crypto_analytics' as database,
+      tablename as name,
+      schemaname as schema,
+      'table' as type
+    from pg_tables
+    where schemaname ilike 'analytics'
+    union all
+    select
+      'crypto_analytics' as database,
+      viewname as name,
+      schemaname as schema,
+      'view' as type
+    from pg_views
+    where schemaname ilike 'analytics'
+    union all
+    select
+      'crypto_analytics' as database,
+      matviewname as name,
+      schemaname as schema,
+      'materialized_view' as type
+    from pg_matviews
+    where schemaname ilike 'analytics'
+  
+[0m19:48:11.468102 [debug] [ThreadPool]: SQL status: SELECT 3 in 0.0 seconds
+[0m19:48:11.482412 [debug] [ThreadPool]: On list_crypto_analytics_analytics: ROLLBACK
+[0m19:48:11.489603 [debug] [ThreadPool]: On list_crypto_analytics_analytics: Close
+[0m19:48:11.550122 [debug] [MainThread]: Using postgres connection "master"
+[0m19:48:11.553398 [debug] [MainThread]: On master: BEGIN
+[0m19:48:11.556031 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m19:48:11.614065 [debug] [MainThread]: SQL status: BEGIN in 0.0 seconds
+[0m19:48:11.617509 [debug] [MainThread]: Using postgres connection "master"
+[0m19:48:11.620385 [debug] [MainThread]: On master: /* {"app": "dbt", "dbt_version": "1.7.9", "profile_name": "crypto_postgres", "target_name": "dev", "connection_name": "master"} */
+with relation as (
+        select
+            pg_rewrite.ev_class as class,
+            pg_rewrite.oid as id
+        from pg_rewrite
+    ),
+    class as (
+        select
+            oid as id,
+            relname as name,
+            relnamespace as schema,
+            relkind as kind
+        from pg_class
+    ),
+    dependency as (
+        select distinct
+            pg_depend.objid as id,
+            pg_depend.refobjid as ref
+        from pg_depend
+    ),
+    schema as (
+        select
+            pg_namespace.oid as id,
+            pg_namespace.nspname as name
+        from pg_namespace
+        where nspname != 'information_schema' and nspname not like 'pg\_%'
+    ),
+    referenced as (
+        select
+            relation.id AS id,
+            referenced_class.name ,
+            referenced_class.schema ,
+            referenced_class.kind
+        from relation
+        join class as referenced_class on relation.class=referenced_class.id
+        where referenced_class.kind in ('r', 'v', 'm')
+    ),
+    relationships as (
+        select
+            referenced.name as referenced_name,
+            referenced.schema as referenced_schema_id,
+            dependent_class.name as dependent_name,
+            dependent_class.schema as dependent_schema_id,
+            referenced.kind as kind
+        from referenced
+        join dependency on referenced.id=dependency.id
+        join class as dependent_class on dependency.ref=dependent_class.id
+        where
+            (referenced.name != dependent_class.name or
+             referenced.schema != dependent_class.schema)
+    )
+
+    select
+        referenced_schema.name as referenced_schema,
+        relationships.referenced_name as referenced_name,
+        dependent_schema.name as dependent_schema,
+        relationships.dependent_name as dependent_name
+    from relationships
+    join schema as dependent_schema on relationships.dependent_schema_id=dependent_schema.id
+    join schema as referenced_schema on relationships.referenced_schema_id=referenced_schema.id
+    group by referenced_schema, referenced_name, dependent_schema, dependent_name
+    order by referenced_schema, referenced_name, dependent_schema, dependent_name;
+[0m19:48:11.653790 [debug] [MainThread]: SQL status: SELECT 1 in 0.0 seconds
+[0m19:48:11.666086 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '1ccdefee-5a5d-47ad-9bc9-8fc6706fb30a', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7a80eb185400>]}
+[0m19:48:11.669605 [debug] [MainThread]: On master: ROLLBACK
+[0m19:48:11.673494 [debug] [MainThread]: Using postgres connection "master"
+[0m19:48:11.677466 [debug] [MainThread]: On master: BEGIN
+[0m19:48:11.682066 [debug] [MainThread]: SQL status: BEGIN in 0.0 seconds
+[0m19:48:11.685659 [debug] [MainThread]: On master: COMMIT
+[0m19:48:11.689339 [debug] [MainThread]: Using postgres connection "master"
+[0m19:48:11.694513 [debug] [MainThread]: On master: COMMIT
+[0m19:48:11.699062 [debug] [MainThread]: SQL status: COMMIT in 0.0 seconds
+[0m19:48:11.702453 [debug] [MainThread]: On master: Close
+[0m19:48:11.722006 [info ] [MainThread]: Concurrency: 4 threads (target='dev')
+[0m19:48:11.728762 [info ] [MainThread]: 
+[0m19:48:11.767287 [debug] [Thread-1 (]: Began running node model.crypto_dbt.stg_binance__klines
+[0m19:48:11.795141 [info ] [Thread-1 (]: 1 of 3 START sql view model analytics.stg_binance__klines ...................... [RUN]
+[0m19:48:11.817195 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly list_crypto_analytics_analytics, now model.crypto_dbt.stg_binance__klines)
+[0m19:48:11.832077 [debug] [Thread-1 (]: Began compiling node model.crypto_dbt.stg_binance__klines
+[0m19:48:12.025909 [debug] [Thread-1 (]: Writing injected SQL for node "model.crypto_dbt.stg_binance__klines"
+[0m19:48:12.045154 [debug] [Thread-1 (]: Timing info for model.crypto_dbt.stg_binance__klines (compile): 19:48:11.840239 => 19:48:12.036702
+[0m19:48:12.051999 [debug] [Thread-1 (]: Began executing node model.crypto_dbt.stg_binance__klines
+[0m19:48:12.602758 [debug] [Thread-1 (]: Writing runtime sql for node "model.crypto_dbt.stg_binance__klines"
+[0m19:48:12.607968 [debug] [Thread-1 (]: Using postgres connection "model.crypto_dbt.stg_binance__klines"
+[0m19:48:12.612321 [debug] [Thread-1 (]: On model.crypto_dbt.stg_binance__klines: BEGIN
+[0m19:48:12.616144 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m19:48:12.682241 [debug] [Thread-1 (]: SQL status: BEGIN in 0.0 seconds
+[0m19:48:12.685850 [debug] [Thread-1 (]: Using postgres connection "model.crypto_dbt.stg_binance__klines"
+[0m19:48:12.693050 [debug] [Thread-1 (]: On model.crypto_dbt.stg_binance__klines: /* {"app": "dbt", "dbt_version": "1.7.9", "profile_name": "crypto_postgres", "target_name": "dev", "node_id": "model.crypto_dbt.stg_binance__klines"} */
+
+  create view "crypto_analytics"."analytics"."stg_binance__klines__dbt_tmp"
+    
+    
+  as (
+    
+
+with raw_data as (
+    select * from "crypto_analytics"."raw"."binance_klines_raw"
+)
+
+select
+    symbol,
+    open_time::timestamp as open_time,
+    open::numeric as open_price,
+    high::numeric as high_price,
+    low::numeric as low_price,
+    close::numeric as close_price,
+    volume::numeric as volume,
+    close_time::timestamp as close_time,
+    quote_asset_volume::numeric as quote_volume,
+    number_of_trades::int as trades_count,
+    taker_buy_base_asset_volume::numeric as taker_buy_base_volume,
+    taker_buy_quote_asset_volume::numeric as taker_buy_quote_volume,
+    extracted_at::timestamp as extracted_at
+from raw_data
+  );
+[0m19:48:12.708790 [debug] [Thread-1 (]: SQL status: CREATE VIEW in 0.0 seconds
+[0m19:48:12.769539 [debug] [Thread-1 (]: Using postgres connection "model.crypto_dbt.stg_binance__klines"
+[0m19:48:12.773887 [debug] [Thread-1 (]: On model.crypto_dbt.stg_binance__klines: /* {"app": "dbt", "dbt_version": "1.7.9", "profile_name": "crypto_postgres", "target_name": "dev", "node_id": "model.crypto_dbt.stg_binance__klines"} */
+alter table "crypto_analytics"."analytics"."stg_binance__klines" rename to "stg_binance__klines__dbt_backup"
+[0m19:48:12.782320 [debug] [Thread-1 (]: SQL status: ALTER TABLE in 0.0 seconds
+[0m19:48:12.810505 [debug] [Thread-1 (]: Using postgres connection "model.crypto_dbt.stg_binance__klines"
+[0m19:48:12.815012 [debug] [Thread-1 (]: On model.crypto_dbt.stg_binance__klines: /* {"app": "dbt", "dbt_version": "1.7.9", "profile_name": "crypto_postgres", "target_name": "dev", "node_id": "model.crypto_dbt.stg_binance__klines"} */
+alter table "crypto_analytics"."analytics"."stg_binance__klines__dbt_tmp" rename to "stg_binance__klines"
+[0m19:48:12.821277 [debug] [Thread-1 (]: SQL status: ALTER TABLE in 0.0 seconds
+[0m19:48:12.981797 [debug] [Thread-1 (]: On model.crypto_dbt.stg_binance__klines: COMMIT
+[0m19:48:12.985718 [debug] [Thread-1 (]: Using postgres connection "model.crypto_dbt.stg_binance__klines"
+[0m19:48:12.989720 [debug] [Thread-1 (]: On model.crypto_dbt.stg_binance__klines: COMMIT
+[0m19:48:12.999665 [debug] [Thread-1 (]: SQL status: COMMIT in 0.0 seconds
+[0m19:48:13.056348 [debug] [Thread-1 (]: Applying DROP to: "crypto_analytics"."analytics"."stg_binance__klines__dbt_backup"
+[0m19:48:13.104054 [debug] [Thread-1 (]: Using postgres connection "model.crypto_dbt.stg_binance__klines"
+[0m19:48:13.108271 [debug] [Thread-1 (]: On model.crypto_dbt.stg_binance__klines: /* {"app": "dbt", "dbt_version": "1.7.9", "profile_name": "crypto_postgres", "target_name": "dev", "node_id": "model.crypto_dbt.stg_binance__klines"} */
+drop view if exists "crypto_analytics"."analytics"."stg_binance__klines__dbt_backup" cascade
+[0m19:48:13.121235 [debug] [Thread-1 (]: SQL status: DROP VIEW in 0.0 seconds
+[0m19:48:13.139238 [debug] [Thread-1 (]: Timing info for model.crypto_dbt.stg_binance__klines (execute): 19:48:12.059890 => 19:48:13.137337
+[0m19:48:13.143774 [debug] [Thread-1 (]: On model.crypto_dbt.stg_binance__klines: Close
+[0m19:48:13.151208 [debug] [Thread-1 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '1ccdefee-5a5d-47ad-9bc9-8fc6706fb30a', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7a80eb162db0>]}
+[0m19:48:13.156750 [info ] [Thread-1 (]: 1 of 3 OK created sql view model analytics.stg_binance__klines ................. [[32mCREATE VIEW[0m in 1.34s]
+[0m19:48:13.164493 [debug] [Thread-1 (]: Finished running node model.crypto_dbt.stg_binance__klines
+[0m19:48:13.170955 [debug] [Thread-3 (]: Began running node model.crypto_dbt.mart_crypto_daily_metrics
+[0m19:48:13.176042 [debug] [Thread-4 (]: Began running node model.crypto_dbt.mart_crypto_moving_averages
+[0m19:48:13.187259 [info ] [Thread-3 (]: 2 of 3 START sql table model analytics.mart_crypto_daily_metrics ............... [RUN]
+[0m19:48:13.198949 [info ] [Thread-4 (]: 3 of 3 START sql table model analytics.mart_crypto_moving_averages ............. [RUN]
+[0m19:48:13.257912 [debug] [Thread-4 (]: Acquiring new postgres connection 'model.crypto_dbt.mart_crypto_moving_averages'
+[0m19:48:13.245059 [debug] [Thread-3 (]: Acquiring new postgres connection 'model.crypto_dbt.mart_crypto_daily_metrics'
+[0m19:48:13.267351 [debug] [Thread-4 (]: Began compiling node model.crypto_dbt.mart_crypto_moving_averages
+[0m19:48:13.276215 [debug] [Thread-3 (]: Began compiling node model.crypto_dbt.mart_crypto_daily_metrics
+[0m19:48:13.353711 [debug] [Thread-3 (]: Writing injected SQL for node "model.crypto_dbt.mart_crypto_daily_metrics"
+[0m19:48:13.355722 [debug] [Thread-4 (]: Writing injected SQL for node "model.crypto_dbt.mart_crypto_moving_averages"
+[0m19:48:13.360858 [debug] [Thread-3 (]: Timing info for model.crypto_dbt.mart_crypto_daily_metrics (compile): 19:48:13.295193 => 19:48:13.358904
+[0m19:48:13.366513 [debug] [Thread-4 (]: Timing info for model.crypto_dbt.mart_crypto_moving_averages (compile): 19:48:13.282082 => 19:48:13.364403
+[0m19:48:13.371074 [debug] [Thread-3 (]: Began executing node model.crypto_dbt.mart_crypto_daily_metrics
+[0m19:48:13.375288 [debug] [Thread-4 (]: Began executing node model.crypto_dbt.mart_crypto_moving_averages
+[0m19:48:13.861874 [debug] [Thread-3 (]: Writing runtime sql for node "model.crypto_dbt.mart_crypto_daily_metrics"
+[0m19:48:13.866364 [debug] [Thread-3 (]: Using postgres connection "model.crypto_dbt.mart_crypto_daily_metrics"
+[0m19:48:13.876171 [debug] [Thread-3 (]: On model.crypto_dbt.mart_crypto_daily_metrics: BEGIN
+[0m19:48:13.886971 [debug] [Thread-3 (]: Opening a new connection, currently in state init
+[0m19:48:13.916259 [debug] [Thread-4 (]: Writing runtime sql for node "model.crypto_dbt.mart_crypto_moving_averages"
+[0m19:48:13.920438 [debug] [Thread-4 (]: Using postgres connection "model.crypto_dbt.mart_crypto_moving_averages"
+[0m19:48:13.926468 [debug] [Thread-4 (]: On model.crypto_dbt.mart_crypto_moving_averages: BEGIN
+[0m19:48:13.934383 [debug] [Thread-4 (]: Opening a new connection, currently in state init
+[0m19:48:13.971735 [debug] [Thread-3 (]: SQL status: BEGIN in 0.0 seconds
+[0m19:48:13.977360 [debug] [Thread-3 (]: Using postgres connection "model.crypto_dbt.mart_crypto_daily_metrics"
+[0m19:48:13.984284 [debug] [Thread-3 (]: On model.crypto_dbt.mart_crypto_daily_metrics: /* {"app": "dbt", "dbt_version": "1.7.9", "profile_name": "crypto_postgres", "target_name": "dev", "node_id": "model.crypto_dbt.mart_crypto_daily_metrics"} */
+
+  
+    
+
+  create  table "crypto_analytics"."analytics"."mart_crypto_daily_metrics__dbt_tmp"
+  
+  
+    as
+  
+  (
+    
+
+with staging as (
+    select * from "crypto_analytics"."analytics"."stg_binance__klines"
+)
+
+select
+    symbol,
+    date_trunc('day', open_time) as trade_date,
+    min(open_price) as daily_low_open,
+    max(high_price) as daily_high,
+    min(low_price) as daily_low,
+    sum(volume) as total_volume,
+    sum(trades_count) as total_trades
+from staging
+group by 1, 2
+order by 2 desc, 1
+  );
+  
+[0m19:48:14.019796 [debug] [Thread-4 (]: SQL status: BEGIN in 0.0 seconds
+[0m19:48:14.025346 [debug] [Thread-4 (]: Using postgres connection "model.crypto_dbt.mart_crypto_moving_averages"
+[0m19:48:14.033513 [debug] [Thread-4 (]: On model.crypto_dbt.mart_crypto_moving_averages: /* {"app": "dbt", "dbt_version": "1.7.9", "profile_name": "crypto_postgres", "target_name": "dev", "node_id": "model.crypto_dbt.mart_crypto_moving_averages"} */
+
+  
+    
+
+  create  table "crypto_analytics"."analytics"."mart_crypto_moving_averages__dbt_tmp"
+  
+  
+    as
+  
+  (
+    
+
+with daily_close as (
+    select
+        symbol,
+        date_trunc('day', close_time) as trade_date,
+        -- get the last close price of the day
+        (array_agg(close_price order by close_time desc))[1] as close_price
+    from "crypto_analytics"."analytics"."stg_binance__klines"
+    group by 1, 2
+)
+
+select
+    symbol,
+    trade_date,
+    close_price,
+    avg(close_price) over (
+        partition by symbol 
+        order by trade_date 
+        rows between 6 preceding and current row
+    ) as ma_7d,
+    avg(close_price) over (
+        partition by symbol 
+        order by trade_date 
+        rows between 29 preceding and current row
+    ) as ma_30d
+from daily_close
+order by trade_date desc, symbol
+  );
+  
+[0m19:48:14.228033 [debug] [Thread-3 (]: SQL status: SELECT 3000 in 0.0 seconds
+[0m19:48:14.244310 [debug] [Thread-4 (]: SQL status: SELECT 3000 in 0.0 seconds
+[0m19:48:14.307323 [debug] [Thread-3 (]: Using postgres connection "model.crypto_dbt.mart_crypto_daily_metrics"
+[0m19:48:14.319147 [debug] [Thread-3 (]: On model.crypto_dbt.mart_crypto_daily_metrics: /* {"app": "dbt", "dbt_version": "1.7.9", "profile_name": "crypto_postgres", "target_name": "dev", "node_id": "model.crypto_dbt.mart_crypto_daily_metrics"} */
+alter table "crypto_analytics"."analytics"."mart_crypto_daily_metrics" rename to "mart_crypto_daily_metrics__dbt_backup"
+[0m19:48:14.315671 [debug] [Thread-4 (]: Using postgres connection "model.crypto_dbt.mart_crypto_moving_averages"
+[0m19:48:14.325953 [debug] [Thread-4 (]: On model.crypto_dbt.mart_crypto_moving_averages: /* {"app": "dbt", "dbt_version": "1.7.9", "profile_name": "crypto_postgres", "target_name": "dev", "node_id": "model.crypto_dbt.mart_crypto_moving_averages"} */
+alter table "crypto_analytics"."analytics"."mart_crypto_moving_averages" rename to "mart_crypto_moving_averages__dbt_backup"
+[0m19:48:14.330024 [debug] [Thread-3 (]: SQL status: ALTER TABLE in 0.0 seconds
+[0m19:48:14.341300 [debug] [Thread-4 (]: SQL status: ALTER TABLE in 0.0 seconds
+[0m19:48:14.406727 [debug] [Thread-3 (]: Using postgres connection "model.crypto_dbt.mart_crypto_daily_metrics"
+[0m19:48:14.420696 [debug] [Thread-3 (]: On model.crypto_dbt.mart_crypto_daily_metrics: /* {"app": "dbt", "dbt_version": "1.7.9", "profile_name": "crypto_postgres", "target_name": "dev", "node_id": "model.crypto_dbt.mart_crypto_daily_metrics"} */
+alter table "crypto_analytics"."analytics"."mart_crypto_daily_metrics__dbt_tmp" rename to "mart_crypto_daily_metrics"
+[0m19:48:14.451503 [debug] [Thread-3 (]: SQL status: ALTER TABLE in 0.0 seconds
+[0m19:48:14.462623 [debug] [Thread-4 (]: Using postgres connection "model.crypto_dbt.mart_crypto_moving_averages"
+[0m19:48:14.468012 [debug] [Thread-4 (]: On model.crypto_dbt.mart_crypto_moving_averages: /* {"app": "dbt", "dbt_version": "1.7.9", "profile_name": "crypto_postgres", "target_name": "dev", "node_id": "model.crypto_dbt.mart_crypto_moving_averages"} */
+alter table "crypto_analytics"."analytics"."mart_crypto_moving_averages__dbt_tmp" rename to "mart_crypto_moving_averages"
+[0m19:48:14.489604 [debug] [Thread-4 (]: SQL status: ALTER TABLE in 0.0 seconds
+[0m19:48:14.545665 [debug] [Thread-3 (]: On model.crypto_dbt.mart_crypto_daily_metrics: COMMIT
+[0m19:48:14.565491 [debug] [Thread-3 (]: Using postgres connection "model.crypto_dbt.mart_crypto_daily_metrics"
+[0m19:48:14.578770 [debug] [Thread-3 (]: On model.crypto_dbt.mart_crypto_daily_metrics: COMMIT
+[0m19:48:14.585733 [debug] [Thread-4 (]: On model.crypto_dbt.mart_crypto_moving_averages: COMMIT
+[0m19:48:14.592760 [debug] [Thread-4 (]: Using postgres connection "model.crypto_dbt.mart_crypto_moving_averages"
+[0m19:48:14.597710 [debug] [Thread-3 (]: SQL status: COMMIT in 0.0 seconds
+[0m19:48:14.601297 [debug] [Thread-4 (]: On model.crypto_dbt.mart_crypto_moving_averages: COMMIT
+[0m19:48:14.622299 [debug] [Thread-4 (]: SQL status: COMMIT in 0.0 seconds
+[0m19:48:14.644603 [debug] [Thread-3 (]: Applying DROP to: "crypto_analytics"."analytics"."mart_crypto_daily_metrics__dbt_backup"
+[0m19:48:14.699859 [debug] [Thread-4 (]: Applying DROP to: "crypto_analytics"."analytics"."mart_crypto_moving_averages__dbt_backup"
+[0m19:48:14.713524 [debug] [Thread-3 (]: Using postgres connection "model.crypto_dbt.mart_crypto_daily_metrics"
+[0m19:48:14.721403 [debug] [Thread-4 (]: Using postgres connection "model.crypto_dbt.mart_crypto_moving_averages"
+[0m19:48:14.725981 [debug] [Thread-3 (]: On model.crypto_dbt.mart_crypto_daily_metrics: /* {"app": "dbt", "dbt_version": "1.7.9", "profile_name": "crypto_postgres", "target_name": "dev", "node_id": "model.crypto_dbt.mart_crypto_daily_metrics"} */
+drop table if exists "crypto_analytics"."analytics"."mart_crypto_daily_metrics__dbt_backup" cascade
+[0m19:48:14.729801 [debug] [Thread-4 (]: On model.crypto_dbt.mart_crypto_moving_averages: /* {"app": "dbt", "dbt_version": "1.7.9", "profile_name": "crypto_postgres", "target_name": "dev", "node_id": "model.crypto_dbt.mart_crypto_moving_averages"} */
+drop table if exists "crypto_analytics"."analytics"."mart_crypto_moving_averages__dbt_backup" cascade
+[0m19:48:14.751044 [debug] [Thread-3 (]: SQL status: DROP TABLE in 0.0 seconds
+[0m19:48:14.756710 [debug] [Thread-4 (]: SQL status: DROP TABLE in 0.0 seconds
+[0m19:48:14.779188 [debug] [Thread-3 (]: Timing info for model.crypto_dbt.mart_crypto_daily_metrics (execute): 19:48:13.381200 => 19:48:14.768825
+[0m19:48:14.795887 [debug] [Thread-3 (]: On model.crypto_dbt.mart_crypto_daily_metrics: Close
+[0m19:48:14.798829 [debug] [Thread-4 (]: Timing info for model.crypto_dbt.mart_crypto_moving_averages (execute): 19:48:13.387181 => 19:48:14.792945
+[0m19:48:14.803185 [debug] [Thread-4 (]: On model.crypto_dbt.mart_crypto_moving_averages: Close
+[0m19:48:14.809869 [debug] [Thread-4 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '1ccdefee-5a5d-47ad-9bc9-8fc6706fb30a', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7a80eb1a5640>]}
+[0m19:48:14.815898 [info ] [Thread-4 (]: 3 of 3 OK created sql table model analytics.mart_crypto_moving_averages ........ [[32mSELECT 3000[0m in 1.58s]
+[0m19:48:14.829424 [debug] [Thread-4 (]: Finished running node model.crypto_dbt.mart_crypto_moving_averages
+[0m19:48:14.841596 [debug] [Thread-3 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '1ccdefee-5a5d-47ad-9bc9-8fc6706fb30a', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7a80eb139940>]}
+[0m19:48:14.849253 [info ] [Thread-3 (]: 2 of 3 OK created sql table model analytics.mart_crypto_daily_metrics .......... [[32mSELECT 3000[0m in 1.63s]
+[0m19:48:14.864077 [debug] [Thread-3 (]: Finished running node model.crypto_dbt.mart_crypto_daily_metrics
+[0m19:48:14.883352 [debug] [MainThread]: Using postgres connection "master"
+[0m19:48:14.888473 [debug] [MainThread]: On master: BEGIN
+[0m19:48:14.895462 [debug] [MainThread]: Opening a new connection, currently in state closed
+[0m19:48:14.965915 [debug] [MainThread]: SQL status: BEGIN in 0.0 seconds
+[0m19:48:14.970672 [debug] [MainThread]: On master: COMMIT
+[0m19:48:14.973322 [debug] [MainThread]: Using postgres connection "master"
+[0m19:48:14.975775 [debug] [MainThread]: On master: COMMIT
+[0m19:48:14.979439 [debug] [MainThread]: SQL status: COMMIT in 0.0 seconds
+[0m19:48:14.983798 [debug] [MainThread]: On master: Close
+[0m19:48:14.988690 [debug] [MainThread]: Connection 'master' was properly closed.
+[0m19:48:14.991386 [debug] [MainThread]: Connection 'model.crypto_dbt.stg_binance__klines' was properly closed.
+[0m19:48:14.994612 [debug] [MainThread]: Connection 'model.crypto_dbt.mart_crypto_daily_metrics' was properly closed.
+[0m19:48:14.997166 [debug] [MainThread]: Connection 'model.crypto_dbt.mart_crypto_moving_averages' was properly closed.
+[0m19:48:15.001464 [info ] [MainThread]: 
+[0m19:48:15.004059 [info ] [MainThread]: Finished running 1 view model, 2 table models in 0 hours 0 minutes and 3.90 seconds (3.90s).
+[0m19:48:15.013852 [debug] [MainThread]: Command end result
+[0m19:48:15.068518 [info ] [MainThread]: 
+[0m19:48:15.071886 [info ] [MainThread]: [32mCompleted successfully[0m
+[0m19:48:15.074799 [info ] [MainThread]: 
+[0m19:48:15.078400 [info ] [MainThread]: Done. PASS=3 WARN=0 ERROR=0 SKIP=0 TOTAL=3
+[0m19:48:15.083702 [debug] [MainThread]: Resource report: {"command_name": "run", "command_success": true, "command_wall_clock_time": 7.615354, "process_user_time": 22.47668, "process_kernel_time": 1.021086, "process_mem_max_rss": "124560", "process_out_blocks": "1712", "process_in_blocks": "0"}
+[0m19:48:15.087676 [debug] [MainThread]: Command `dbt run` succeeded at 19:48:15.086732 after 7.62 seconds
+[0m19:48:15.090774 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7a80ec40fb30>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7a80ead88800>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7a80eb162db0>]}
+[0m19:48:15.096093 [debug] [MainThread]: Flushing usage events
+[0m19:48:36.823025 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7091de75fa70>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7091debb1b20>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7091dea924b0>]}
+
+
+============================== 19:48:36.839619 | 29dbc8ec-4440-4dbe-96bf-62bebffef981 ==============================
+[0m19:48:36.839619 [info ] [MainThread]: Running with dbt=1.7.9
+[0m19:48:36.846162 [debug] [MainThread]: running dbt with arguments {'partial_parse': 'True', 'write_json': 'True', 'quiet': 'False', 'static_parser': 'True', 'target_path': 'None', 'log_cache_events': 'False', 'warn_error': 'None', 'no_print': 'None', 'log_format': 'default', 'fail_fast': 'False', 'invocation_command': 'dbt test', 'debug': 'False', 'version_check': 'True', 'log_path': '/home/gideon/crypto-analytics-pipeline/dbt_crypto/logs', 'send_anonymous_usage_stats': 'True', 'cache_selected_only': 'False', 'use_experimental_parser': 'False', 'indirect_selection': 'eager', 'printer_width': '80', 'introspect': 'True', 'warn_error_options': 'WarnErrorOptions(include=[], exclude=[])', 'use_colors': 'True', 'profiles_dir': '.'}
+[0m19:48:38.445719 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': '29dbc8ec-4440-4dbe-96bf-62bebffef981', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7091de7c3ce0>]}
+[0m19:48:39.195405 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': '29dbc8ec-4440-4dbe-96bf-62bebffef981', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7091dede11f0>]}
+[0m19:48:39.201929 [info ] [MainThread]: Registered adapter: postgres=1.7.9
+[0m19:48:39.265979 [debug] [MainThread]: checksum: 6ff0d83c3b46f350064523b4e08d9241403ad71d606ba49c4e670afba3668b39, vars: {}, profile: , target: , version: 1.7.9
+[0m19:48:39.547888 [debug] [MainThread]: Partial parsing enabled: 0 files deleted, 0 files added, 0 files changed.
+[0m19:48:39.550472 [debug] [MainThread]: Partial parsing enabled, no changes found, skipping parsing
+[0m19:48:39.598942 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': '29dbc8ec-4440-4dbe-96bf-62bebffef981', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7091de586300>]}
+[0m19:48:39.672401 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': '29dbc8ec-4440-4dbe-96bf-62bebffef981', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7091ddd258e0>]}
+[0m19:48:39.676062 [info ] [MainThread]: Found 3 models, 4 tests, 1 source, 0 exposures, 0 metrics, 401 macros, 0 groups, 0 semantic models
+[0m19:48:39.680793 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '29dbc8ec-4440-4dbe-96bf-62bebffef981', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7091de840d70>]}
+[0m19:48:39.695717 [info ] [MainThread]: 
+[0m19:48:39.702419 [debug] [MainThread]: Acquiring new postgres connection 'master'
+[0m19:48:39.713398 [debug] [ThreadPool]: Acquiring new postgres connection 'list_crypto_analytics_analytics'
+[0m19:48:39.815117 [debug] [ThreadPool]: Using postgres connection "list_crypto_analytics_analytics"
+[0m19:48:39.818140 [debug] [ThreadPool]: On list_crypto_analytics_analytics: BEGIN
+[0m19:48:39.821502 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m19:48:39.885021 [debug] [ThreadPool]: SQL status: BEGIN in 0.0 seconds
+[0m19:48:39.887716 [debug] [ThreadPool]: Using postgres connection "list_crypto_analytics_analytics"
+[0m19:48:39.890708 [debug] [ThreadPool]: On list_crypto_analytics_analytics: /* {"app": "dbt", "dbt_version": "1.7.9", "profile_name": "crypto_postgres", "target_name": "dev", "connection_name": "list_crypto_analytics_analytics"} */
+select
+      'crypto_analytics' as database,
+      tablename as name,
+      schemaname as schema,
+      'table' as type
+    from pg_tables
+    where schemaname ilike 'analytics'
+    union all
+    select
+      'crypto_analytics' as database,
+      viewname as name,
+      schemaname as schema,
+      'view' as type
+    from pg_views
+    where schemaname ilike 'analytics'
+    union all
+    select
+      'crypto_analytics' as database,
+      matviewname as name,
+      schemaname as schema,
+      'materialized_view' as type
+    from pg_matviews
+    where schemaname ilike 'analytics'
+  
+[0m19:48:39.913378 [debug] [ThreadPool]: SQL status: SELECT 3 in 0.0 seconds
+[0m19:48:39.923764 [debug] [ThreadPool]: On list_crypto_analytics_analytics: ROLLBACK
+[0m19:48:39.927073 [debug] [ThreadPool]: On list_crypto_analytics_analytics: Close
+[0m19:48:39.988886 [debug] [MainThread]: Using postgres connection "master"
+[0m19:48:39.991524 [debug] [MainThread]: On master: BEGIN
+[0m19:48:39.993986 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m19:48:40.051464 [debug] [MainThread]: SQL status: BEGIN in 0.0 seconds
+[0m19:48:40.056346 [debug] [MainThread]: Using postgres connection "master"
+[0m19:48:40.060618 [debug] [MainThread]: On master: /* {"app": "dbt", "dbt_version": "1.7.9", "profile_name": "crypto_postgres", "target_name": "dev", "connection_name": "master"} */
+with relation as (
+        select
+            pg_rewrite.ev_class as class,
+            pg_rewrite.oid as id
+        from pg_rewrite
+    ),
+    class as (
+        select
+            oid as id,
+            relname as name,
+            relnamespace as schema,
+            relkind as kind
+        from pg_class
+    ),
+    dependency as (
+        select distinct
+            pg_depend.objid as id,
+            pg_depend.refobjid as ref
+        from pg_depend
+    ),
+    schema as (
+        select
+            pg_namespace.oid as id,
+            pg_namespace.nspname as name
+        from pg_namespace
+        where nspname != 'information_schema' and nspname not like 'pg\_%'
+    ),
+    referenced as (
+        select
+            relation.id AS id,
+            referenced_class.name ,
+            referenced_class.schema ,
+            referenced_class.kind
+        from relation
+        join class as referenced_class on relation.class=referenced_class.id
+        where referenced_class.kind in ('r', 'v', 'm')
+    ),
+    relationships as (
+        select
+            referenced.name as referenced_name,
+            referenced.schema as referenced_schema_id,
+            dependent_class.name as dependent_name,
+            dependent_class.schema as dependent_schema_id,
+            referenced.kind as kind
+        from referenced
+        join dependency on referenced.id=dependency.id
+        join class as dependent_class on dependency.ref=dependent_class.id
+        where
+            (referenced.name != dependent_class.name or
+             referenced.schema != dependent_class.schema)
+    )
+
+    select
+        referenced_schema.name as referenced_schema,
+        relationships.referenced_name as referenced_name,
+        dependent_schema.name as dependent_schema,
+        relationships.dependent_name as dependent_name
+    from relationships
+    join schema as dependent_schema on relationships.dependent_schema_id=dependent_schema.id
+    join schema as referenced_schema on relationships.referenced_schema_id=referenced_schema.id
+    group by referenced_schema, referenced_name, dependent_schema, dependent_name
+    order by referenced_schema, referenced_name, dependent_schema, dependent_name;
+[0m19:48:40.094011 [debug] [MainThread]: SQL status: SELECT 1 in 0.0 seconds
+[0m19:48:40.103138 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '29dbc8ec-4440-4dbe-96bf-62bebffef981', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7091ddd85130>]}
+[0m19:48:40.108176 [debug] [MainThread]: On master: ROLLBACK
+[0m19:48:40.111871 [debug] [MainThread]: Using postgres connection "master"
+[0m19:48:40.115053 [debug] [MainThread]: On master: BEGIN
+[0m19:48:40.121776 [debug] [MainThread]: SQL status: BEGIN in 0.0 seconds
+[0m19:48:40.125231 [debug] [MainThread]: On master: COMMIT
+[0m19:48:40.129962 [debug] [MainThread]: Using postgres connection "master"
+[0m19:48:40.132453 [debug] [MainThread]: On master: COMMIT
+[0m19:48:40.137650 [debug] [MainThread]: SQL status: COMMIT in 0.0 seconds
+[0m19:48:40.140933 [debug] [MainThread]: On master: Close
+[0m19:48:40.149226 [info ] [MainThread]: Concurrency: 4 threads (target='dev')
+[0m19:48:40.152426 [info ] [MainThread]: 
+[0m19:48:40.198258 [debug] [Thread-2 (]: Began running node test.crypto_dbt.not_null_mart_crypto_daily_metrics_trade_date.d1ffd80f83
+[0m19:48:40.187331 [debug] [Thread-1 (]: Began running node test.crypto_dbt.not_null_mart_crypto_daily_metrics_symbol.498a3a709a
+[0m19:48:40.208228 [debug] [Thread-3 (]: Began running node test.crypto_dbt.not_null_mart_crypto_moving_averages_symbol.ab89266836
+[0m19:48:40.214257 [debug] [Thread-4 (]: Began running node test.crypto_dbt.not_null_mart_crypto_moving_averages_trade_date.077110641f
+[0m19:48:40.240457 [info ] [Thread-3 (]: 3 of 4 START test not_null_mart_crypto_moving_averages_symbol .................. [RUN]
+[0m19:48:40.226433 [info ] [Thread-1 (]: 1 of 4 START test not_null_mart_crypto_daily_metrics_symbol .................... [RUN]
+[0m19:48:40.220385 [info ] [Thread-2 (]: 2 of 4 START test not_null_mart_crypto_daily_metrics_trade_date ................ [RUN]
+[0m19:48:40.248757 [info ] [Thread-4 (]: 4 of 4 START test not_null_mart_crypto_moving_averages_trade_date .............. [RUN]
+[0m19:48:40.256649 [debug] [Thread-3 (]: Acquiring new postgres connection 'test.crypto_dbt.not_null_mart_crypto_moving_averages_symbol.ab89266836'
+[0m19:48:40.264161 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly list_crypto_analytics_analytics, now test.crypto_dbt.not_null_mart_crypto_daily_metrics_symbol.498a3a709a)
+[0m19:48:40.287056 [debug] [Thread-2 (]: Acquiring new postgres connection 'test.crypto_dbt.not_null_mart_crypto_daily_metrics_trade_date.d1ffd80f83'
+[0m19:48:40.290883 [debug] [Thread-4 (]: Acquiring new postgres connection 'test.crypto_dbt.not_null_mart_crypto_moving_averages_trade_date.077110641f'
+[0m19:48:40.314813 [debug] [Thread-4 (]: Began compiling node test.crypto_dbt.not_null_mart_crypto_moving_averages_trade_date.077110641f
+[0m19:48:40.304938 [debug] [Thread-1 (]: Began compiling node test.crypto_dbt.not_null_mart_crypto_daily_metrics_symbol.498a3a709a
+[0m19:48:40.311493 [debug] [Thread-2 (]: Began compiling node test.crypto_dbt.not_null_mart_crypto_daily_metrics_trade_date.d1ffd80f83
+[0m19:48:40.295614 [debug] [Thread-3 (]: Began compiling node test.crypto_dbt.not_null_mart_crypto_moving_averages_symbol.ab89266836
+[0m19:48:40.767412 [debug] [Thread-3 (]: Writing injected SQL for node "test.crypto_dbt.not_null_mart_crypto_moving_averages_symbol.ab89266836"
+[0m19:48:40.849358 [debug] [Thread-4 (]: Writing injected SQL for node "test.crypto_dbt.not_null_mart_crypto_moving_averages_trade_date.077110641f"
+[0m19:48:40.842597 [debug] [Thread-1 (]: Writing injected SQL for node "test.crypto_dbt.not_null_mart_crypto_daily_metrics_symbol.498a3a709a"
+[0m19:48:40.866364 [debug] [Thread-2 (]: Writing injected SQL for node "test.crypto_dbt.not_null_mart_crypto_daily_metrics_trade_date.d1ffd80f83"
+[0m19:48:40.860482 [debug] [Thread-3 (]: Timing info for test.crypto_dbt.not_null_mart_crypto_moving_averages_symbol.ab89266836 (compile): 19:48:40.402744 => 19:48:40.856668
+[0m19:48:40.887203 [debug] [Thread-1 (]: Timing info for test.crypto_dbt.not_null_mart_crypto_daily_metrics_symbol.498a3a709a (compile): 19:48:40.336244 => 19:48:40.883243
+[0m19:48:40.905337 [debug] [Thread-2 (]: Timing info for test.crypto_dbt.not_null_mart_crypto_daily_metrics_trade_date.d1ffd80f83 (compile): 19:48:40.352101 => 19:48:40.902928
+[0m19:48:40.896473 [debug] [Thread-4 (]: Timing info for test.crypto_dbt.not_null_mart_crypto_moving_averages_trade_date.077110641f (compile): 19:48:40.320784 => 19:48:40.894792
+[0m19:48:40.911213 [debug] [Thread-3 (]: Began executing node test.crypto_dbt.not_null_mart_crypto_moving_averages_symbol.ab89266836
+[0m19:48:40.921601 [debug] [Thread-2 (]: Began executing node test.crypto_dbt.not_null_mart_crypto_daily_metrics_trade_date.d1ffd80f83
+[0m19:48:40.916475 [debug] [Thread-1 (]: Began executing node test.crypto_dbt.not_null_mart_crypto_daily_metrics_symbol.498a3a709a
+[0m19:48:40.925869 [debug] [Thread-4 (]: Began executing node test.crypto_dbt.not_null_mart_crypto_moving_averages_trade_date.077110641f
+[0m19:48:41.508496 [debug] [Thread-2 (]: Writing runtime sql for node "test.crypto_dbt.not_null_mart_crypto_daily_metrics_trade_date.d1ffd80f83"
+[0m19:48:41.574539 [debug] [Thread-2 (]: Using postgres connection "test.crypto_dbt.not_null_mart_crypto_daily_metrics_trade_date.d1ffd80f83"
+[0m19:48:41.586307 [debug] [Thread-4 (]: Writing runtime sql for node "test.crypto_dbt.not_null_mart_crypto_moving_averages_trade_date.077110641f"
+[0m19:48:41.592269 [debug] [Thread-1 (]: Writing runtime sql for node "test.crypto_dbt.not_null_mart_crypto_daily_metrics_symbol.498a3a709a"
+[0m19:48:41.597633 [debug] [Thread-3 (]: Writing runtime sql for node "test.crypto_dbt.not_null_mart_crypto_moving_averages_symbol.ab89266836"
+[0m19:48:41.602421 [debug] [Thread-2 (]: On test.crypto_dbt.not_null_mart_crypto_daily_metrics_trade_date.d1ffd80f83: BEGIN
+[0m19:48:41.616575 [debug] [Thread-4 (]: Using postgres connection "test.crypto_dbt.not_null_mart_crypto_moving_averages_trade_date.077110641f"
+[0m19:48:41.610013 [debug] [Thread-3 (]: Using postgres connection "test.crypto_dbt.not_null_mart_crypto_moving_averages_symbol.ab89266836"
+[0m19:48:41.621285 [debug] [Thread-2 (]: Opening a new connection, currently in state init
+[0m19:48:41.629065 [debug] [Thread-1 (]: Using postgres connection "test.crypto_dbt.not_null_mart_crypto_daily_metrics_symbol.498a3a709a"
+[0m19:48:41.634394 [debug] [Thread-4 (]: On test.crypto_dbt.not_null_mart_crypto_moving_averages_trade_date.077110641f: BEGIN
+[0m19:48:41.638440 [debug] [Thread-3 (]: On test.crypto_dbt.not_null_mart_crypto_moving_averages_symbol.ab89266836: BEGIN
+[0m19:48:41.650577 [debug] [Thread-4 (]: Opening a new connection, currently in state init
+[0m19:48:41.647041 [debug] [Thread-1 (]: On test.crypto_dbt.not_null_mart_crypto_daily_metrics_symbol.498a3a709a: BEGIN
+[0m19:48:41.657329 [debug] [Thread-3 (]: Opening a new connection, currently in state init
+[0m19:48:41.670317 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m19:48:41.834098 [debug] [Thread-2 (]: SQL status: BEGIN in 0.0 seconds
+[0m19:48:41.857888 [debug] [Thread-2 (]: Using postgres connection "test.crypto_dbt.not_null_mart_crypto_daily_metrics_trade_date.d1ffd80f83"
+[0m19:48:41.867080 [debug] [Thread-2 (]: On test.crypto_dbt.not_null_mart_crypto_daily_metrics_trade_date.d1ffd80f83: /* {"app": "dbt", "dbt_version": "1.7.9", "profile_name": "crypto_postgres", "target_name": "dev", "node_id": "test.crypto_dbt.not_null_mart_crypto_daily_metrics_trade_date.d1ffd80f83"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select trade_date
+from "crypto_analytics"."analytics"."mart_crypto_daily_metrics"
+where trade_date is null
+
+
+
+      
+    ) dbt_internal_test
+[0m19:48:41.885461 [debug] [Thread-4 (]: SQL status: BEGIN in 0.0 seconds
+[0m19:48:41.894785 [debug] [Thread-1 (]: SQL status: BEGIN in 0.0 seconds
+[0m19:48:41.898384 [debug] [Thread-3 (]: SQL status: BEGIN in 0.0 seconds
+[0m19:48:41.914112 [debug] [Thread-1 (]: Using postgres connection "test.crypto_dbt.not_null_mart_crypto_daily_metrics_symbol.498a3a709a"
+[0m19:48:41.919632 [debug] [Thread-3 (]: Using postgres connection "test.crypto_dbt.not_null_mart_crypto_moving_averages_symbol.ab89266836"
+[0m19:48:41.906377 [debug] [Thread-4 (]: Using postgres connection "test.crypto_dbt.not_null_mart_crypto_moving_averages_trade_date.077110641f"
+[0m19:48:41.925794 [debug] [Thread-2 (]: SQL status: SELECT 1 in 0.0 seconds
+[0m19:48:41.945837 [debug] [Thread-4 (]: On test.crypto_dbt.not_null_mart_crypto_moving_averages_trade_date.077110641f: /* {"app": "dbt", "dbt_version": "1.7.9", "profile_name": "crypto_postgres", "target_name": "dev", "node_id": "test.crypto_dbt.not_null_mart_crypto_moving_averages_trade_date.077110641f"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select trade_date
+from "crypto_analytics"."analytics"."mart_crypto_moving_averages"
+where trade_date is null
+
+
+
+      
+    ) dbt_internal_test
+[0m19:48:41.937709 [debug] [Thread-3 (]: On test.crypto_dbt.not_null_mart_crypto_moving_averages_symbol.ab89266836: /* {"app": "dbt", "dbt_version": "1.7.9", "profile_name": "crypto_postgres", "target_name": "dev", "node_id": "test.crypto_dbt.not_null_mart_crypto_moving_averages_symbol.ab89266836"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select symbol
+from "crypto_analytics"."analytics"."mart_crypto_moving_averages"
+where symbol is null
+
+
+
+      
+    ) dbt_internal_test
+[0m19:48:41.931818 [debug] [Thread-1 (]: On test.crypto_dbt.not_null_mart_crypto_daily_metrics_symbol.498a3a709a: /* {"app": "dbt", "dbt_version": "1.7.9", "profile_name": "crypto_postgres", "target_name": "dev", "node_id": "test.crypto_dbt.not_null_mart_crypto_daily_metrics_symbol.498a3a709a"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select symbol
+from "crypto_analytics"."analytics"."mart_crypto_daily_metrics"
+where symbol is null
+
+
+
+      
+    ) dbt_internal_test
+[0m19:48:41.974881 [debug] [Thread-1 (]: SQL status: SELECT 1 in 0.0 seconds
+[0m19:48:41.987872 [debug] [Thread-3 (]: SQL status: SELECT 1 in 0.0 seconds
+[0m19:48:41.968373 [debug] [Thread-4 (]: SQL status: SELECT 1 in 0.0 seconds
+[0m19:48:41.983135 [debug] [Thread-2 (]: Timing info for test.crypto_dbt.not_null_mart_crypto_daily_metrics_trade_date.d1ffd80f83 (execute): 19:48:40.938207 => 19:48:41.979543
+[0m19:48:42.024147 [debug] [Thread-1 (]: Timing info for test.crypto_dbt.not_null_mart_crypto_daily_metrics_symbol.498a3a709a (execute): 19:48:40.946543 => 19:48:42.019802
+[0m19:48:42.029425 [debug] [Thread-2 (]: On test.crypto_dbt.not_null_mart_crypto_daily_metrics_trade_date.d1ffd80f83: ROLLBACK
+[0m19:48:42.043991 [debug] [Thread-4 (]: Timing info for test.crypto_dbt.not_null_mart_crypto_moving_averages_trade_date.077110641f (execute): 19:48:41.010405 => 19:48:42.041990
+[0m19:48:42.049447 [debug] [Thread-1 (]: On test.crypto_dbt.not_null_mart_crypto_daily_metrics_symbol.498a3a709a: ROLLBACK
+[0m19:48:42.052760 [debug] [Thread-3 (]: Timing info for test.crypto_dbt.not_null_mart_crypto_moving_averages_symbol.ab89266836 (execute): 19:48:40.930122 => 19:48:42.035801
+[0m19:48:42.062074 [debug] [Thread-4 (]: On test.crypto_dbt.not_null_mart_crypto_moving_averages_trade_date.077110641f: ROLLBACK
+[0m19:48:42.070088 [debug] [Thread-3 (]: On test.crypto_dbt.not_null_mart_crypto_moving_averages_symbol.ab89266836: ROLLBACK
+[0m19:48:42.085431 [debug] [Thread-4 (]: On test.crypto_dbt.not_null_mart_crypto_moving_averages_trade_date.077110641f: Close
+[0m19:48:42.077437 [debug] [Thread-2 (]: On test.crypto_dbt.not_null_mart_crypto_daily_metrics_trade_date.d1ffd80f83: Close
+[0m19:48:42.073410 [debug] [Thread-1 (]: On test.crypto_dbt.not_null_mart_crypto_daily_metrics_symbol.498a3a709a: Close
+[0m19:48:42.108530 [debug] [Thread-3 (]: On test.crypto_dbt.not_null_mart_crypto_moving_averages_symbol.ab89266836: Close
+[0m19:48:42.114170 [info ] [Thread-2 (]: 2 of 4 PASS not_null_mart_crypto_daily_metrics_trade_date ...................... [[32mPASS[0m in 1.82s]
+[0m19:48:42.137807 [info ] [Thread-1 (]: 1 of 4 PASS not_null_mart_crypto_daily_metrics_symbol .......................... [[32mPASS[0m in 1.88s]
+[0m19:48:42.158664 [debug] [Thread-1 (]: Finished running node test.crypto_dbt.not_null_mart_crypto_daily_metrics_symbol.498a3a709a
+[0m19:48:42.142430 [info ] [Thread-3 (]: 3 of 4 PASS not_null_mart_crypto_moving_averages_symbol ........................ [[32mPASS[0m in 1.88s]
+[0m19:48:42.150410 [debug] [Thread-2 (]: Finished running node test.crypto_dbt.not_null_mart_crypto_daily_metrics_trade_date.d1ffd80f83
+[0m19:48:42.104074 [info ] [Thread-4 (]: 4 of 4 PASS not_null_mart_crypto_moving_averages_trade_date .................... [[32mPASS[0m in 1.82s]
+[0m19:48:42.169822 [debug] [Thread-3 (]: Finished running node test.crypto_dbt.not_null_mart_crypto_moving_averages_symbol.ab89266836
+[0m19:48:42.180156 [debug] [Thread-4 (]: Finished running node test.crypto_dbt.not_null_mart_crypto_moving_averages_trade_date.077110641f
+[0m19:48:42.199245 [debug] [MainThread]: Using postgres connection "master"
+[0m19:48:42.203909 [debug] [MainThread]: On master: BEGIN
+[0m19:48:42.212816 [debug] [MainThread]: Opening a new connection, currently in state closed
+[0m19:48:42.274683 [debug] [MainThread]: SQL status: BEGIN in 0.0 seconds
+[0m19:48:42.285269 [debug] [MainThread]: On master: COMMIT
+[0m19:48:42.291690 [debug] [MainThread]: Using postgres connection "master"
+[0m19:48:42.298141 [debug] [MainThread]: On master: COMMIT
+[0m19:48:42.308151 [debug] [MainThread]: SQL status: COMMIT in 0.0 seconds
+[0m19:48:42.315083 [debug] [MainThread]: On master: Close
+[0m19:48:42.327707 [debug] [MainThread]: Connection 'master' was properly closed.
+[0m19:48:42.333335 [debug] [MainThread]: Connection 'test.crypto_dbt.not_null_mart_crypto_daily_metrics_symbol.498a3a709a' was properly closed.
+[0m19:48:42.340909 [debug] [MainThread]: Connection 'test.crypto_dbt.not_null_mart_crypto_moving_averages_symbol.ab89266836' was properly closed.
+[0m19:48:42.347597 [debug] [MainThread]: Connection 'test.crypto_dbt.not_null_mart_crypto_daily_metrics_trade_date.d1ffd80f83' was properly closed.
+[0m19:48:42.350666 [debug] [MainThread]: Connection 'test.crypto_dbt.not_null_mart_crypto_moving_averages_trade_date.077110641f' was properly closed.
+[0m19:48:42.353735 [info ] [MainThread]: 
+[0m19:48:42.360201 [info ] [MainThread]: Finished running 4 tests in 0 hours 0 minutes and 2.65 seconds (2.65s).
+[0m19:48:42.374276 [debug] [MainThread]: Command end result
+[0m19:48:42.460129 [info ] [MainThread]: 
+[0m19:48:42.465846 [info ] [MainThread]: [32mCompleted successfully[0m
+[0m19:48:42.470965 [info ] [MainThread]: 
+[0m19:48:42.479662 [info ] [MainThread]: Done. PASS=4 WARN=0 ERROR=0 SKIP=0 TOTAL=4
+[0m19:48:42.490535 [debug] [MainThread]: Resource report: {"command_name": "test", "command_success": true, "command_wall_clock_time": 5.964635, "process_user_time": 20.601889, "process_kernel_time": 0.895092, "process_mem_max_rss": "125416", "process_out_blocks": "1712", "process_in_blocks": "0"}
+[0m19:48:42.494376 [debug] [MainThread]: Command `dbt test` succeeded at 19:48:42.493371 after 5.97 seconds
+[0m19:48:42.500437 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7091de5cb2c0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7091dd964fe0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7091deb3a4e0>]}
+[0m19:48:42.503711 [debug] [MainThread]: Flushing usage events
+[0m19:51:44.194282 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x70decdc7dd90>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x70ded0c068a0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x70dece127050>]}
+
+
+============================== 19:51:44.210002 | 48405a47-194b-4bda-8274-22d3595cc2ed ==============================
+[0m19:51:44.210002 [info ] [MainThread]: Running with dbt=1.7.9
+[0m19:51:44.217535 [debug] [MainThread]: running dbt with arguments {'warn_error_options': 'WarnErrorOptions(include=[], exclude=[])', 'send_anonymous_usage_stats': 'True', 'no_print': 'None', 'log_cache_events': 'False', 'log_path': '/home/gideon/crypto-analytics-pipeline/dbt_crypto/logs', 'introspect': 'True', 'indirect_selection': 'eager', 'fail_fast': 'False', 'quiet': 'False', 'log_format': 'default', 'version_check': 'True', 'invocation_command': 'dbt run', 'profiles_dir': '.', 'printer_width': '80', 'debug': 'False', 'partial_parse': 'True', 'warn_error': 'None', 'use_colors': 'True', 'use_experimental_parser': 'False', 'static_parser': 'True', 'cache_selected_only': 'False', 'write_json': 'True', 'target_path': 'None'}
+[0m19:51:46.040408 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': '48405a47-194b-4bda-8274-22d3595cc2ed', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x70dece2278f0>]}
+[0m19:51:47.191322 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': '48405a47-194b-4bda-8274-22d3595cc2ed', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x70dece227470>]}
+[0m19:51:47.198287 [info ] [MainThread]: Registered adapter: postgres=1.7.9
+[0m19:51:47.268041 [debug] [MainThread]: checksum: 6ff0d83c3b46f350064523b4e08d9241403ad71d606ba49c4e670afba3668b39, vars: {}, profile: , target: , version: 1.7.9
+[0m19:51:47.485316 [debug] [MainThread]: Partial parsing enabled: 0 files deleted, 0 files added, 0 files changed.
+[0m19:51:47.489248 [debug] [MainThread]: Partial parsing enabled, no changes found, skipping parsing
+[0m19:51:47.537933 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': '48405a47-194b-4bda-8274-22d3595cc2ed', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x70decd382870>]}
+[0m19:51:47.606111 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': '48405a47-194b-4bda-8274-22d3595cc2ed', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x70deccf05b20>]}
+[0m19:51:47.610060 [info ] [MainThread]: Found 3 models, 4 tests, 1 source, 0 exposures, 0 metrics, 401 macros, 0 groups, 0 semantic models
+[0m19:51:47.614931 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '48405a47-194b-4bda-8274-22d3595cc2ed', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x70decdd372f0>]}
+[0m19:51:47.628608 [info ] [MainThread]: 
+[0m19:51:47.636107 [debug] [MainThread]: Acquiring new postgres connection 'master'
+[0m19:51:47.652679 [debug] [ThreadPool]: Acquiring new postgres connection 'list_crypto_analytics'
+[0m19:51:47.783848 [debug] [ThreadPool]: Using postgres connection "list_crypto_analytics"
+[0m19:51:47.788413 [debug] [ThreadPool]: On list_crypto_analytics: /* {"app": "dbt", "dbt_version": "1.7.9", "profile_name": "crypto_postgres", "target_name": "dev", "connection_name": "list_crypto_analytics"} */
+
+    select distinct nspname from pg_namespace
+  
+[0m19:51:47.792703 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m19:51:47.874077 [debug] [ThreadPool]: SQL status: SELECT 6 in 0.0 seconds
+[0m19:51:47.888097 [debug] [ThreadPool]: On list_crypto_analytics: Close
+[0m19:51:47.915884 [debug] [ThreadPool]: Re-using an available connection from the pool (formerly list_crypto_analytics, now list_crypto_analytics_analytics)
+[0m19:51:48.001176 [debug] [ThreadPool]: Using postgres connection "list_crypto_analytics_analytics"
+[0m19:51:48.005732 [debug] [ThreadPool]: On list_crypto_analytics_analytics: BEGIN
+[0m19:51:48.010597 [debug] [ThreadPool]: Opening a new connection, currently in state closed
+[0m19:51:48.086182 [debug] [ThreadPool]: SQL status: BEGIN in 0.0 seconds
+[0m19:51:48.096797 [debug] [ThreadPool]: Using postgres connection "list_crypto_analytics_analytics"
+[0m19:51:48.106022 [debug] [ThreadPool]: On list_crypto_analytics_analytics: /* {"app": "dbt", "dbt_version": "1.7.9", "profile_name": "crypto_postgres", "target_name": "dev", "connection_name": "list_crypto_analytics_analytics"} */
+select
+      'crypto_analytics' as database,
+      tablename as name,
+      schemaname as schema,
+      'table' as type
+    from pg_tables
+    where schemaname ilike 'analytics'
+    union all
+    select
+      'crypto_analytics' as database,
+      viewname as name,
+      schemaname as schema,
+      'view' as type
+    from pg_views
+    where schemaname ilike 'analytics'
+    union all
+    select
+      'crypto_analytics' as database,
+      matviewname as name,
+      schemaname as schema,
+      'materialized_view' as type
+    from pg_matviews
+    where schemaname ilike 'analytics'
+  
+[0m19:51:48.169581 [debug] [ThreadPool]: SQL status: SELECT 3 in 0.0 seconds
+[0m19:51:48.188715 [debug] [ThreadPool]: On list_crypto_analytics_analytics: ROLLBACK
+[0m19:51:48.194846 [debug] [ThreadPool]: On list_crypto_analytics_analytics: Close
+[0m19:51:48.294819 [debug] [MainThread]: Using postgres connection "master"
+[0m19:51:48.301131 [debug] [MainThread]: On master: BEGIN
+[0m19:51:48.306801 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m19:51:48.421227 [debug] [MainThread]: SQL status: BEGIN in 0.0 seconds
+[0m19:51:48.429519 [debug] [MainThread]: Using postgres connection "master"
+[0m19:51:48.442167 [debug] [MainThread]: On master: /* {"app": "dbt", "dbt_version": "1.7.9", "profile_name": "crypto_postgres", "target_name": "dev", "connection_name": "master"} */
+with relation as (
+        select
+            pg_rewrite.ev_class as class,
+            pg_rewrite.oid as id
+        from pg_rewrite
+    ),
+    class as (
+        select
+            oid as id,
+            relname as name,
+            relnamespace as schema,
+            relkind as kind
+        from pg_class
+    ),
+    dependency as (
+        select distinct
+            pg_depend.objid as id,
+            pg_depend.refobjid as ref
+        from pg_depend
+    ),
+    schema as (
+        select
+            pg_namespace.oid as id,
+            pg_namespace.nspname as name
+        from pg_namespace
+        where nspname != 'information_schema' and nspname not like 'pg\_%'
+    ),
+    referenced as (
+        select
+            relation.id AS id,
+            referenced_class.name ,
+            referenced_class.schema ,
+            referenced_class.kind
+        from relation
+        join class as referenced_class on relation.class=referenced_class.id
+        where referenced_class.kind in ('r', 'v', 'm')
+    ),
+    relationships as (
+        select
+            referenced.name as referenced_name,
+            referenced.schema as referenced_schema_id,
+            dependent_class.name as dependent_name,
+            dependent_class.schema as dependent_schema_id,
+            referenced.kind as kind
+        from referenced
+        join dependency on referenced.id=dependency.id
+        join class as dependent_class on dependency.ref=dependent_class.id
+        where
+            (referenced.name != dependent_class.name or
+             referenced.schema != dependent_class.schema)
+    )
+
+    select
+        referenced_schema.name as referenced_schema,
+        relationships.referenced_name as referenced_name,
+        dependent_schema.name as dependent_schema,
+        relationships.dependent_name as dependent_name
+    from relationships
+    join schema as dependent_schema on relationships.dependent_schema_id=dependent_schema.id
+    join schema as referenced_schema on relationships.referenced_schema_id=referenced_schema.id
+    group by referenced_schema, referenced_name, dependent_schema, dependent_name
+    order by referenced_schema, referenced_name, dependent_schema, dependent_name;
+[0m19:51:48.488971 [debug] [MainThread]: SQL status: SELECT 1 in 0.0 seconds
+[0m19:51:48.500974 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '48405a47-194b-4bda-8274-22d3595cc2ed', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x70deccf05670>]}
+[0m19:51:48.505383 [debug] [MainThread]: On master: ROLLBACK
+[0m19:51:48.510883 [debug] [MainThread]: Using postgres connection "master"
+[0m19:51:48.515803 [debug] [MainThread]: On master: BEGIN
+[0m19:51:48.525635 [debug] [MainThread]: SQL status: BEGIN in 0.0 seconds
+[0m19:51:48.531675 [debug] [MainThread]: On master: COMMIT
+[0m19:51:48.537696 [debug] [MainThread]: Using postgres connection "master"
+[0m19:51:48.542868 [debug] [MainThread]: On master: COMMIT
+[0m19:51:48.549468 [debug] [MainThread]: SQL status: COMMIT in 0.0 seconds
+[0m19:51:48.555250 [debug] [MainThread]: On master: Close
+[0m19:51:48.572743 [info ] [MainThread]: Concurrency: 4 threads (target='dev')
+[0m19:51:48.581624 [info ] [MainThread]: 
+[0m19:51:48.629102 [debug] [Thread-1 (]: Began running node model.crypto_dbt.stg_binance__klines
+[0m19:51:48.638277 [info ] [Thread-1 (]: 1 of 3 START sql view model analytics.stg_binance__klines ...................... [RUN]
+[0m19:51:48.657871 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly list_crypto_analytics_analytics, now model.crypto_dbt.stg_binance__klines)
+[0m19:51:48.665829 [debug] [Thread-1 (]: Began compiling node model.crypto_dbt.stg_binance__klines
+[0m19:51:48.788449 [debug] [Thread-1 (]: Writing injected SQL for node "model.crypto_dbt.stg_binance__klines"
+[0m19:51:48.794380 [debug] [Thread-1 (]: Timing info for model.crypto_dbt.stg_binance__klines (compile): 19:51:48.669429 => 19:51:48.792159
+[0m19:51:48.799133 [debug] [Thread-1 (]: Began executing node model.crypto_dbt.stg_binance__klines
+[0m19:51:49.242383 [debug] [Thread-1 (]: Writing runtime sql for node "model.crypto_dbt.stg_binance__klines"
+[0m19:51:49.249279 [debug] [Thread-1 (]: Using postgres connection "model.crypto_dbt.stg_binance__klines"
+[0m19:51:49.254877 [debug] [Thread-1 (]: On model.crypto_dbt.stg_binance__klines: BEGIN
+[0m19:51:49.258948 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m19:51:49.328520 [debug] [Thread-1 (]: SQL status: BEGIN in 0.0 seconds
+[0m19:51:49.333770 [debug] [Thread-1 (]: Using postgres connection "model.crypto_dbt.stg_binance__klines"
+[0m19:51:49.338585 [debug] [Thread-1 (]: On model.crypto_dbt.stg_binance__klines: /* {"app": "dbt", "dbt_version": "1.7.9", "profile_name": "crypto_postgres", "target_name": "dev", "node_id": "model.crypto_dbt.stg_binance__klines"} */
+
+  create view "crypto_analytics"."analytics"."stg_binance__klines__dbt_tmp"
+    
+    
+  as (
+    
+
+with raw_data as (
+    select * from "crypto_analytics"."raw"."binance_klines_raw"
+)
+
+select
+    symbol,
+    open_time::timestamp as open_time,
+    open::numeric as open_price,
+    high::numeric as high_price,
+    low::numeric as low_price,
+    close::numeric as close_price,
+    volume::numeric as volume,
+    close_time::timestamp as close_time,
+    quote_asset_volume::numeric as quote_volume,
+    number_of_trades::int as trades_count,
+    taker_buy_base_asset_volume::numeric as taker_buy_base_volume,
+    taker_buy_quote_asset_volume::numeric as taker_buy_quote_volume,
+    extracted_at::timestamp as extracted_at
+from raw_data
+  );
+[0m19:51:49.363974 [debug] [Thread-1 (]: SQL status: CREATE VIEW in 0.0 seconds
+[0m19:51:49.447968 [debug] [Thread-1 (]: Using postgres connection "model.crypto_dbt.stg_binance__klines"
+[0m19:51:49.456756 [debug] [Thread-1 (]: On model.crypto_dbt.stg_binance__klines: /* {"app": "dbt", "dbt_version": "1.7.9", "profile_name": "crypto_postgres", "target_name": "dev", "node_id": "model.crypto_dbt.stg_binance__klines"} */
+alter table "crypto_analytics"."analytics"."stg_binance__klines" rename to "stg_binance__klines__dbt_backup"
+[0m19:51:49.468246 [debug] [Thread-1 (]: SQL status: ALTER TABLE in 0.0 seconds
+[0m19:51:49.510788 [debug] [Thread-1 (]: Using postgres connection "model.crypto_dbt.stg_binance__klines"
+[0m19:51:49.518617 [debug] [Thread-1 (]: On model.crypto_dbt.stg_binance__klines: /* {"app": "dbt", "dbt_version": "1.7.9", "profile_name": "crypto_postgres", "target_name": "dev", "node_id": "model.crypto_dbt.stg_binance__klines"} */
+alter table "crypto_analytics"."analytics"."stg_binance__klines__dbt_tmp" rename to "stg_binance__klines"
+[0m19:51:49.531894 [debug] [Thread-1 (]: SQL status: ALTER TABLE in 0.0 seconds
+[0m19:51:49.750669 [debug] [Thread-1 (]: On model.crypto_dbt.stg_binance__klines: COMMIT
+[0m19:51:49.757496 [debug] [Thread-1 (]: Using postgres connection "model.crypto_dbt.stg_binance__klines"
+[0m19:51:49.765172 [debug] [Thread-1 (]: On model.crypto_dbt.stg_binance__klines: COMMIT
+[0m19:51:49.784065 [debug] [Thread-1 (]: SQL status: COMMIT in 0.0 seconds
+[0m19:51:49.865898 [debug] [Thread-1 (]: Applying DROP to: "crypto_analytics"."analytics"."stg_binance__klines__dbt_backup"
+[0m19:51:49.955036 [debug] [Thread-1 (]: Using postgres connection "model.crypto_dbt.stg_binance__klines"
+[0m19:51:49.961813 [debug] [Thread-1 (]: On model.crypto_dbt.stg_binance__klines: /* {"app": "dbt", "dbt_version": "1.7.9", "profile_name": "crypto_postgres", "target_name": "dev", "node_id": "model.crypto_dbt.stg_binance__klines"} */
+drop view if exists "crypto_analytics"."analytics"."stg_binance__klines__dbt_backup" cascade
+[0m19:51:49.983477 [debug] [Thread-1 (]: SQL status: DROP VIEW in 0.0 seconds
+[0m19:51:50.005458 [debug] [Thread-1 (]: Timing info for model.crypto_dbt.stg_binance__klines (execute): 19:51:48.804986 => 19:51:50.002069
+[0m19:51:50.013302 [debug] [Thread-1 (]: On model.crypto_dbt.stg_binance__klines: Close
+[0m19:51:50.029327 [debug] [Thread-1 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '48405a47-194b-4bda-8274-22d3595cc2ed', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x70decd380a10>]}
+[0m19:51:50.041395 [info ] [Thread-1 (]: 1 of 3 OK created sql view model analytics.stg_binance__klines ................. [[32mCREATE VIEW[0m in 1.38s]
+[0m19:51:50.050040 [debug] [Thread-1 (]: Finished running node model.crypto_dbt.stg_binance__klines
+[0m19:51:50.064726 [debug] [Thread-3 (]: Began running node model.crypto_dbt.mart_crypto_daily_metrics
+[0m19:51:50.074114 [debug] [Thread-4 (]: Began running node model.crypto_dbt.mart_crypto_moving_averages
+[0m19:51:50.094855 [info ] [Thread-3 (]: 2 of 3 START sql table model analytics.mart_crypto_daily_metrics ............... [RUN]
+[0m19:51:50.105488 [info ] [Thread-4 (]: 3 of 3 START sql table model analytics.mart_crypto_moving_averages ............. [RUN]
+[0m19:51:50.153347 [debug] [Thread-4 (]: Acquiring new postgres connection 'model.crypto_dbt.mart_crypto_moving_averages'
+[0m19:51:50.148973 [debug] [Thread-3 (]: Acquiring new postgres connection 'model.crypto_dbt.mart_crypto_daily_metrics'
+[0m19:51:50.161212 [debug] [Thread-4 (]: Began compiling node model.crypto_dbt.mart_crypto_moving_averages
+[0m19:51:50.175337 [debug] [Thread-3 (]: Began compiling node model.crypto_dbt.mart_crypto_daily_metrics
+[0m19:51:50.270015 [debug] [Thread-4 (]: Writing injected SQL for node "model.crypto_dbt.mart_crypto_moving_averages"
+[0m19:51:50.285173 [debug] [Thread-3 (]: Writing injected SQL for node "model.crypto_dbt.mart_crypto_daily_metrics"
+[0m19:51:50.292836 [debug] [Thread-4 (]: Timing info for model.crypto_dbt.mart_crypto_moving_averages (compile): 19:51:50.178918 => 19:51:50.289226
+[0m19:51:50.328140 [debug] [Thread-3 (]: Timing info for model.crypto_dbt.mart_crypto_daily_metrics (compile): 19:51:50.199778 => 19:51:50.308515
+[0m19:51:50.323267 [debug] [Thread-4 (]: Began executing node model.crypto_dbt.mart_crypto_moving_averages
+[0m19:51:50.354213 [debug] [Thread-3 (]: Began executing node model.crypto_dbt.mart_crypto_daily_metrics
+[0m19:51:50.993028 [debug] [Thread-3 (]: Writing runtime sql for node "model.crypto_dbt.mart_crypto_daily_metrics"
+[0m19:51:50.998695 [debug] [Thread-4 (]: Writing runtime sql for node "model.crypto_dbt.mart_crypto_moving_averages"
+[0m19:51:51.004873 [debug] [Thread-3 (]: Using postgres connection "model.crypto_dbt.mart_crypto_daily_metrics"
+[0m19:51:51.010474 [debug] [Thread-4 (]: Using postgres connection "model.crypto_dbt.mart_crypto_moving_averages"
+[0m19:51:51.016789 [debug] [Thread-3 (]: On model.crypto_dbt.mart_crypto_daily_metrics: BEGIN
+[0m19:51:51.020724 [debug] [Thread-4 (]: On model.crypto_dbt.mart_crypto_moving_averages: BEGIN
+[0m19:51:51.025206 [debug] [Thread-3 (]: Opening a new connection, currently in state init
+[0m19:51:51.029868 [debug] [Thread-4 (]: Opening a new connection, currently in state init
+[0m19:51:51.094114 [debug] [Thread-3 (]: SQL status: BEGIN in 0.0 seconds
+[0m19:51:51.098890 [debug] [Thread-3 (]: Using postgres connection "model.crypto_dbt.mart_crypto_daily_metrics"
+[0m19:51:51.103364 [debug] [Thread-3 (]: On model.crypto_dbt.mart_crypto_daily_metrics: /* {"app": "dbt", "dbt_version": "1.7.9", "profile_name": "crypto_postgres", "target_name": "dev", "node_id": "model.crypto_dbt.mart_crypto_daily_metrics"} */
+
+  
+    
+
+  create  table "crypto_analytics"."analytics"."mart_crypto_daily_metrics__dbt_tmp"
+  
+  
+    as
+  
+  (
+    
+
+with staging as (
+    select * from "crypto_analytics"."analytics"."stg_binance__klines"
+)
+
+select
+    symbol,
+    date_trunc('day', open_time) as trade_date,
+    min(open_price) as daily_low_open,
+    max(high_price) as daily_high,
+    min(low_price) as daily_low,
+    sum(volume) as total_volume,
+    sum(trades_count) as total_trades
+from staging
+group by 1, 2
+order by 2 desc, 1
+  );
+  
+[0m19:51:51.119704 [debug] [Thread-4 (]: SQL status: BEGIN in 0.0 seconds
+[0m19:51:51.123720 [debug] [Thread-4 (]: Using postgres connection "model.crypto_dbt.mart_crypto_moving_averages"
+[0m19:51:51.129331 [debug] [Thread-4 (]: On model.crypto_dbt.mart_crypto_moving_averages: /* {"app": "dbt", "dbt_version": "1.7.9", "profile_name": "crypto_postgres", "target_name": "dev", "node_id": "model.crypto_dbt.mart_crypto_moving_averages"} */
+
+  
+    
+
+  create  table "crypto_analytics"."analytics"."mart_crypto_moving_averages__dbt_tmp"
+  
+  
+    as
+  
+  (
+    
+
+with daily_close as (
+    select
+        symbol,
+        date_trunc('day', close_time) as trade_date,
+        -- get the last close price of the day
+        (array_agg(close_price order by close_time desc))[1] as close_price
+    from "crypto_analytics"."analytics"."stg_binance__klines"
+    group by 1, 2
+)
+
+select
+    symbol,
+    trade_date,
+    close_price,
+    avg(close_price) over (
+        partition by symbol 
+        order by trade_date 
+        rows between 6 preceding and current row
+    ) as ma_7d,
+    avg(close_price) over (
+        partition by symbol 
+        order by trade_date 
+        rows between 29 preceding and current row
+    ) as ma_30d
+from daily_close
+order by trade_date desc, symbol
+  );
+  
+[0m19:51:51.317998 [debug] [Thread-4 (]: SQL status: SELECT 3000 in 0.0 seconds
+[0m19:51:51.330676 [debug] [Thread-3 (]: SQL status: SELECT 3000 in 0.0 seconds
+[0m19:51:51.362191 [debug] [Thread-4 (]: Using postgres connection "model.crypto_dbt.mart_crypto_moving_averages"
+[0m19:51:51.399730 [debug] [Thread-4 (]: On model.crypto_dbt.mart_crypto_moving_averages: /* {"app": "dbt", "dbt_version": "1.7.9", "profile_name": "crypto_postgres", "target_name": "dev", "node_id": "model.crypto_dbt.mart_crypto_moving_averages"} */
+alter table "crypto_analytics"."analytics"."mart_crypto_moving_averages" rename to "mart_crypto_moving_averages__dbt_backup"
+[0m19:51:51.406386 [debug] [Thread-3 (]: Using postgres connection "model.crypto_dbt.mart_crypto_daily_metrics"
+[0m19:51:51.415732 [debug] [Thread-3 (]: On model.crypto_dbt.mart_crypto_daily_metrics: /* {"app": "dbt", "dbt_version": "1.7.9", "profile_name": "crypto_postgres", "target_name": "dev", "node_id": "model.crypto_dbt.mart_crypto_daily_metrics"} */
+alter table "crypto_analytics"."analytics"."mart_crypto_daily_metrics" rename to "mart_crypto_daily_metrics__dbt_backup"
+[0m19:51:51.420436 [debug] [Thread-4 (]: SQL status: ALTER TABLE in 0.0 seconds
+[0m19:51:51.434504 [debug] [Thread-3 (]: SQL status: ALTER TABLE in 0.0 seconds
+[0m19:51:51.472593 [debug] [Thread-4 (]: Using postgres connection "model.crypto_dbt.mart_crypto_moving_averages"
+[0m19:51:51.493257 [debug] [Thread-4 (]: On model.crypto_dbt.mart_crypto_moving_averages: /* {"app": "dbt", "dbt_version": "1.7.9", "profile_name": "crypto_postgres", "target_name": "dev", "node_id": "model.crypto_dbt.mart_crypto_moving_averages"} */
+alter table "crypto_analytics"."analytics"."mart_crypto_moving_averages__dbt_tmp" rename to "mart_crypto_moving_averages"
+[0m19:51:51.514193 [debug] [Thread-3 (]: Using postgres connection "model.crypto_dbt.mart_crypto_daily_metrics"
+[0m19:51:51.522893 [debug] [Thread-4 (]: SQL status: ALTER TABLE in 0.0 seconds
+[0m19:51:51.530117 [debug] [Thread-3 (]: On model.crypto_dbt.mart_crypto_daily_metrics: /* {"app": "dbt", "dbt_version": "1.7.9", "profile_name": "crypto_postgres", "target_name": "dev", "node_id": "model.crypto_dbt.mart_crypto_daily_metrics"} */
+alter table "crypto_analytics"."analytics"."mart_crypto_daily_metrics__dbt_tmp" rename to "mart_crypto_daily_metrics"
+[0m19:51:51.558237 [debug] [Thread-3 (]: SQL status: ALTER TABLE in 0.0 seconds
+[0m19:51:51.651280 [debug] [Thread-4 (]: On model.crypto_dbt.mart_crypto_moving_averages: COMMIT
+[0m19:51:51.669545 [debug] [Thread-4 (]: Using postgres connection "model.crypto_dbt.mart_crypto_moving_averages"
+[0m19:51:51.685191 [debug] [Thread-4 (]: On model.crypto_dbt.mart_crypto_moving_averages: COMMIT
+[0m19:51:51.692051 [debug] [Thread-3 (]: On model.crypto_dbt.mart_crypto_daily_metrics: COMMIT
+[0m19:51:51.700756 [debug] [Thread-3 (]: Using postgres connection "model.crypto_dbt.mart_crypto_daily_metrics"
+[0m19:51:51.705822 [debug] [Thread-4 (]: SQL status: COMMIT in 0.0 seconds
+[0m19:51:51.711160 [debug] [Thread-3 (]: On model.crypto_dbt.mart_crypto_daily_metrics: COMMIT
+[0m19:51:51.743707 [debug] [Thread-3 (]: SQL status: COMMIT in 0.0 seconds
+[0m19:51:51.804373 [debug] [Thread-4 (]: Applying DROP to: "crypto_analytics"."analytics"."mart_crypto_moving_averages__dbt_backup"
+[0m19:51:51.826081 [debug] [Thread-3 (]: Applying DROP to: "crypto_analytics"."analytics"."mart_crypto_daily_metrics__dbt_backup"
+[0m19:51:51.892213 [debug] [Thread-4 (]: Using postgres connection "model.crypto_dbt.mart_crypto_moving_averages"
+[0m19:51:51.906410 [debug] [Thread-4 (]: On model.crypto_dbt.mart_crypto_moving_averages: /* {"app": "dbt", "dbt_version": "1.7.9", "profile_name": "crypto_postgres", "target_name": "dev", "node_id": "model.crypto_dbt.mart_crypto_moving_averages"} */
+drop table if exists "crypto_analytics"."analytics"."mart_crypto_moving_averages__dbt_backup" cascade
+[0m19:51:51.900996 [debug] [Thread-3 (]: Using postgres connection "model.crypto_dbt.mart_crypto_daily_metrics"
+[0m19:51:51.913441 [debug] [Thread-3 (]: On model.crypto_dbt.mart_crypto_daily_metrics: /* {"app": "dbt", "dbt_version": "1.7.9", "profile_name": "crypto_postgres", "target_name": "dev", "node_id": "model.crypto_dbt.mart_crypto_daily_metrics"} */
+drop table if exists "crypto_analytics"."analytics"."mart_crypto_daily_metrics__dbt_backup" cascade
+[0m19:51:51.940009 [debug] [Thread-3 (]: SQL status: DROP TABLE in 0.0 seconds
+[0m19:51:51.946679 [debug] [Thread-4 (]: SQL status: DROP TABLE in 0.0 seconds
+[0m19:51:51.966086 [debug] [Thread-3 (]: Timing info for model.crypto_dbt.mart_crypto_daily_metrics (execute): 19:51:50.390447 => 19:51:51.962608
+[0m19:51:51.987959 [debug] [Thread-3 (]: On model.crypto_dbt.mart_crypto_daily_metrics: Close
+[0m19:51:51.992313 [debug] [Thread-4 (]: Timing info for model.crypto_dbt.mart_crypto_moving_averages (execute): 19:51:50.359611 => 19:51:51.983786
+[0m19:51:52.018718 [debug] [Thread-4 (]: On model.crypto_dbt.mart_crypto_moving_averages: Close
+[0m19:51:52.025228 [debug] [Thread-3 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '48405a47-194b-4bda-8274-22d3595cc2ed', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x70deccbff500>]}
+[0m19:51:52.041244 [debug] [Thread-4 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '48405a47-194b-4bda-8274-22d3595cc2ed', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x70deccb4f320>]}
+[0m19:51:52.048867 [info ] [Thread-3 (]: 2 of 3 OK created sql table model analytics.mart_crypto_daily_metrics .......... [[32mSELECT 3000[0m in 1.89s]
+[0m19:51:52.073893 [debug] [Thread-3 (]: Finished running node model.crypto_dbt.mart_crypto_daily_metrics
+[0m19:51:52.064898 [info ] [Thread-4 (]: 3 of 3 OK created sql table model analytics.mart_crypto_moving_averages ........ [[32mSELECT 3000[0m in 1.90s]
+[0m19:51:52.092658 [debug] [Thread-4 (]: Finished running node model.crypto_dbt.mart_crypto_moving_averages
+[0m19:51:52.113851 [debug] [MainThread]: Using postgres connection "master"
+[0m19:51:52.120343 [debug] [MainThread]: On master: BEGIN
+[0m19:51:52.126432 [debug] [MainThread]: Opening a new connection, currently in state closed
+[0m19:51:52.225454 [debug] [MainThread]: SQL status: BEGIN in 0.0 seconds
+[0m19:51:52.235066 [debug] [MainThread]: On master: COMMIT
+[0m19:51:52.241256 [debug] [MainThread]: Using postgres connection "master"
+[0m19:51:52.253853 [debug] [MainThread]: On master: COMMIT
+[0m19:51:52.262791 [debug] [MainThread]: SQL status: COMMIT in 0.0 seconds
+[0m19:51:52.273008 [debug] [MainThread]: On master: Close
+[0m19:51:52.292766 [debug] [MainThread]: Connection 'master' was properly closed.
+[0m19:51:52.301853 [debug] [MainThread]: Connection 'model.crypto_dbt.stg_binance__klines' was properly closed.
+[0m19:51:52.310494 [debug] [MainThread]: Connection 'model.crypto_dbt.mart_crypto_daily_metrics' was properly closed.
+[0m19:51:52.323927 [debug] [MainThread]: Connection 'model.crypto_dbt.mart_crypto_moving_averages' was properly closed.
+[0m19:51:52.332732 [info ] [MainThread]: 
+[0m19:51:52.337495 [info ] [MainThread]: Finished running 1 view model, 2 table models in 0 hours 0 minutes and 4.70 seconds (4.70s).
+[0m19:51:52.374262 [debug] [MainThread]: Command end result
+[0m19:51:52.472168 [info ] [MainThread]: 
+[0m19:51:52.487023 [info ] [MainThread]: [32mCompleted successfully[0m
+[0m19:51:52.499950 [info ] [MainThread]: 
+[0m19:51:52.518158 [info ] [MainThread]: Done. PASS=3 WARN=0 ERROR=0 SKIP=0 TOTAL=3
+[0m19:51:52.556245 [debug] [MainThread]: Resource report: {"command_name": "run", "command_success": true, "command_wall_clock_time": 8.691968, "process_user_time": 24.212595, "process_kernel_time": 1.132752, "process_mem_max_rss": "124512", "process_out_blocks": "1720", "process_in_blocks": "0"}
+[0m19:51:52.572441 [debug] [MainThread]: Command `dbt run` succeeded at 19:51:52.569939 after 8.71 seconds
+[0m19:51:52.591715 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x70decdf51b50>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x70deccbf3860>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x70decd714d10>]}
+[0m19:51:52.598767 [debug] [MainThread]: Flushing usage events
+[0m19:52:15.884639 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x73fbbd67ab70>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x73fbbdad7950>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x73fbbd67a6f0>]}
+
+
+============================== 19:52:15.900257 | 023d860e-67fd-4f9e-b358-ba87f6bd62ae ==============================
+[0m19:52:15.900257 [info ] [MainThread]: Running with dbt=1.7.9
+[0m19:52:15.908986 [debug] [MainThread]: running dbt with arguments {'printer_width': '80', 'log_path': '/home/gideon/crypto-analytics-pipeline/dbt_crypto/logs', 'static_parser': 'True', 'indirect_selection': 'eager', 'fail_fast': 'False', 'introspect': 'True', 'target_path': 'None', 'quiet': 'False', 'partial_parse': 'True', 'profiles_dir': '.', 'warn_error': 'None', 'warn_error_options': 'WarnErrorOptions(include=[], exclude=[])', 'log_cache_events': 'False', 'log_format': 'default', 'write_json': 'True', 'no_print': 'None', 'debug': 'False', 'cache_selected_only': 'False', 'send_anonymous_usage_stats': 'True', 'use_experimental_parser': 'False', 'use_colors': 'True', 'invocation_command': 'dbt test', 'version_check': 'True'}
+[0m19:52:17.659179 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': '023d860e-67fd-4f9e-b358-ba87f6bd62ae', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x73fbbdbfa9f0>]}
+[0m19:52:18.574982 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': '023d860e-67fd-4f9e-b358-ba87f6bd62ae', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x73fbbdd00560>]}
+[0m19:52:18.582621 [info ] [MainThread]: Registered adapter: postgres=1.7.9
+[0m19:52:18.661644 [debug] [MainThread]: checksum: 6ff0d83c3b46f350064523b4e08d9241403ad71d606ba49c4e670afba3668b39, vars: {}, profile: , target: , version: 1.7.9
+[0m19:52:18.929204 [debug] [MainThread]: Partial parsing enabled: 0 files deleted, 0 files added, 0 files changed.
+[0m19:52:18.935779 [debug] [MainThread]: Partial parsing enabled, no changes found, skipping parsing
+[0m19:52:18.990456 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': '023d860e-67fd-4f9e-b358-ba87f6bd62ae', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x73fbbcd7ec30>]}
+[0m19:52:19.069613 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': '023d860e-67fd-4f9e-b358-ba87f6bd62ae', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x73fbbc901eb0>]}
+[0m19:52:19.075266 [info ] [MainThread]: Found 3 models, 4 tests, 1 source, 0 exposures, 0 metrics, 401 macros, 0 groups, 0 semantic models
+[0m19:52:19.083014 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '023d860e-67fd-4f9e-b358-ba87f6bd62ae', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x73fbbd1686b0>]}
+[0m19:52:19.105371 [info ] [MainThread]: 
+[0m19:52:19.122785 [debug] [MainThread]: Acquiring new postgres connection 'master'
+[0m19:52:19.140929 [debug] [ThreadPool]: Acquiring new postgres connection 'list_crypto_analytics_analytics'
+[0m19:52:19.248335 [debug] [ThreadPool]: Using postgres connection "list_crypto_analytics_analytics"
+[0m19:52:19.252711 [debug] [ThreadPool]: On list_crypto_analytics_analytics: BEGIN
+[0m19:52:19.256823 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m19:52:19.338729 [debug] [ThreadPool]: SQL status: BEGIN in 0.0 seconds
+[0m19:52:19.346121 [debug] [ThreadPool]: Using postgres connection "list_crypto_analytics_analytics"
+[0m19:52:19.351675 [debug] [ThreadPool]: On list_crypto_analytics_analytics: /* {"app": "dbt", "dbt_version": "1.7.9", "profile_name": "crypto_postgres", "target_name": "dev", "connection_name": "list_crypto_analytics_analytics"} */
+select
+      'crypto_analytics' as database,
+      tablename as name,
+      schemaname as schema,
+      'table' as type
+    from pg_tables
+    where schemaname ilike 'analytics'
+    union all
+    select
+      'crypto_analytics' as database,
+      viewname as name,
+      schemaname as schema,
+      'view' as type
+    from pg_views
+    where schemaname ilike 'analytics'
+    union all
+    select
+      'crypto_analytics' as database,
+      matviewname as name,
+      schemaname as schema,
+      'materialized_view' as type
+    from pg_matviews
+    where schemaname ilike 'analytics'
+  
+[0m19:52:19.379872 [debug] [ThreadPool]: SQL status: SELECT 3 in 0.0 seconds
+[0m19:52:19.393010 [debug] [ThreadPool]: On list_crypto_analytics_analytics: ROLLBACK
+[0m19:52:19.399778 [debug] [ThreadPool]: On list_crypto_analytics_analytics: Close
+[0m19:52:19.455922 [debug] [MainThread]: Using postgres connection "master"
+[0m19:52:19.464122 [debug] [MainThread]: On master: BEGIN
+[0m19:52:19.469389 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m19:52:19.539385 [debug] [MainThread]: SQL status: BEGIN in 0.0 seconds
+[0m19:52:19.543536 [debug] [MainThread]: Using postgres connection "master"
+[0m19:52:19.549506 [debug] [MainThread]: On master: /* {"app": "dbt", "dbt_version": "1.7.9", "profile_name": "crypto_postgres", "target_name": "dev", "connection_name": "master"} */
+with relation as (
+        select
+            pg_rewrite.ev_class as class,
+            pg_rewrite.oid as id
+        from pg_rewrite
+    ),
+    class as (
+        select
+            oid as id,
+            relname as name,
+            relnamespace as schema,
+            relkind as kind
+        from pg_class
+    ),
+    dependency as (
+        select distinct
+            pg_depend.objid as id,
+            pg_depend.refobjid as ref
+        from pg_depend
+    ),
+    schema as (
+        select
+            pg_namespace.oid as id,
+            pg_namespace.nspname as name
+        from pg_namespace
+        where nspname != 'information_schema' and nspname not like 'pg\_%'
+    ),
+    referenced as (
+        select
+            relation.id AS id,
+            referenced_class.name ,
+            referenced_class.schema ,
+            referenced_class.kind
+        from relation
+        join class as referenced_class on relation.class=referenced_class.id
+        where referenced_class.kind in ('r', 'v', 'm')
+    ),
+    relationships as (
+        select
+            referenced.name as referenced_name,
+            referenced.schema as referenced_schema_id,
+            dependent_class.name as dependent_name,
+            dependent_class.schema as dependent_schema_id,
+            referenced.kind as kind
+        from referenced
+        join dependency on referenced.id=dependency.id
+        join class as dependent_class on dependency.ref=dependent_class.id
+        where
+            (referenced.name != dependent_class.name or
+             referenced.schema != dependent_class.schema)
+    )
+
+    select
+        referenced_schema.name as referenced_schema,
+        relationships.referenced_name as referenced_name,
+        dependent_schema.name as dependent_schema,
+        relationships.dependent_name as dependent_name
+    from relationships
+    join schema as dependent_schema on relationships.dependent_schema_id=dependent_schema.id
+    join schema as referenced_schema on relationships.referenced_schema_id=referenced_schema.id
+    group by referenced_schema, referenced_name, dependent_schema, dependent_name
+    order by referenced_schema, referenced_name, dependent_schema, dependent_name;
+[0m19:52:19.592913 [debug] [MainThread]: SQL status: SELECT 1 in 0.0 seconds
+[0m19:52:19.608017 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '023d860e-67fd-4f9e-b358-ba87f6bd62ae', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x73fbbd1d3530>]}
+[0m19:52:19.615980 [debug] [MainThread]: On master: ROLLBACK
+[0m19:52:19.625106 [debug] [MainThread]: Using postgres connection "master"
+[0m19:52:19.629226 [debug] [MainThread]: On master: BEGIN
+[0m19:52:19.638384 [debug] [MainThread]: SQL status: BEGIN in 0.0 seconds
+[0m19:52:19.644159 [debug] [MainThread]: On master: COMMIT
+[0m19:52:19.647522 [debug] [MainThread]: Using postgres connection "master"
+[0m19:52:19.651653 [debug] [MainThread]: On master: COMMIT
+[0m19:52:19.656425 [debug] [MainThread]: SQL status: COMMIT in 0.0 seconds
+[0m19:52:19.660841 [debug] [MainThread]: On master: Close
+[0m19:52:19.673370 [info ] [MainThread]: Concurrency: 4 threads (target='dev')
+[0m19:52:19.679171 [info ] [MainThread]: 
+[0m19:52:19.697098 [debug] [Thread-1 (]: Began running node test.crypto_dbt.not_null_mart_crypto_daily_metrics_symbol.498a3a709a
+[0m19:52:19.708595 [debug] [Thread-3 (]: Began running node test.crypto_dbt.not_null_mart_crypto_moving_averages_symbol.ab89266836
+[0m19:52:19.702880 [debug] [Thread-2 (]: Began running node test.crypto_dbt.not_null_mart_crypto_daily_metrics_trade_date.d1ffd80f83
+[0m19:52:19.722351 [debug] [Thread-4 (]: Began running node test.crypto_dbt.not_null_mart_crypto_moving_averages_trade_date.077110641f
+[0m19:52:19.734755 [info ] [Thread-1 (]: 1 of 4 START test not_null_mart_crypto_daily_metrics_symbol .................... [RUN]
+[0m19:52:19.731233 [info ] [Thread-3 (]: 3 of 4 START test not_null_mart_crypto_moving_averages_symbol .................. [RUN]
+[0m19:52:19.745875 [info ] [Thread-2 (]: 2 of 4 START test not_null_mart_crypto_daily_metrics_trade_date ................ [RUN]
+[0m19:52:19.754916 [info ] [Thread-4 (]: 4 of 4 START test not_null_mart_crypto_moving_averages_trade_date .............. [RUN]
+[0m19:52:19.785714 [debug] [Thread-3 (]: Acquiring new postgres connection 'test.crypto_dbt.not_null_mart_crypto_moving_averages_symbol.ab89266836'
+[0m19:52:19.777104 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly list_crypto_analytics_analytics, now test.crypto_dbt.not_null_mart_crypto_daily_metrics_symbol.498a3a709a)
+[0m19:52:19.821318 [debug] [Thread-4 (]: Acquiring new postgres connection 'test.crypto_dbt.not_null_mart_crypto_moving_averages_trade_date.077110641f'
+[0m19:52:19.808083 [debug] [Thread-2 (]: Acquiring new postgres connection 'test.crypto_dbt.not_null_mart_crypto_daily_metrics_trade_date.d1ffd80f83'
+[0m19:52:19.827230 [debug] [Thread-3 (]: Began compiling node test.crypto_dbt.not_null_mart_crypto_moving_averages_symbol.ab89266836
+[0m19:52:19.835286 [debug] [Thread-1 (]: Began compiling node test.crypto_dbt.not_null_mart_crypto_daily_metrics_symbol.498a3a709a
+[0m19:52:19.841622 [debug] [Thread-4 (]: Began compiling node test.crypto_dbt.not_null_mart_crypto_moving_averages_trade_date.077110641f
+[0m19:52:19.845860 [debug] [Thread-2 (]: Began compiling node test.crypto_dbt.not_null_mart_crypto_daily_metrics_trade_date.d1ffd80f83
+[0m19:52:20.356427 [debug] [Thread-4 (]: Writing injected SQL for node "test.crypto_dbt.not_null_mart_crypto_moving_averages_trade_date.077110641f"
+[0m19:52:20.365360 [debug] [Thread-2 (]: Writing injected SQL for node "test.crypto_dbt.not_null_mart_crypto_daily_metrics_trade_date.d1ffd80f83"
+[0m19:52:20.388453 [debug] [Thread-1 (]: Writing injected SQL for node "test.crypto_dbt.not_null_mart_crypto_daily_metrics_symbol.498a3a709a"
+[0m19:52:20.455899 [debug] [Thread-4 (]: Timing info for test.crypto_dbt.not_null_mart_crypto_moving_averages_trade_date.077110641f (compile): 19:52:19.868627 => 19:52:20.452337
+[0m19:52:20.428594 [debug] [Thread-2 (]: Timing info for test.crypto_dbt.not_null_mart_crypto_daily_metrics_trade_date.d1ffd80f83 (compile): 19:52:19.886972 => 19:52:20.404316
+[0m19:52:20.446433 [debug] [Thread-3 (]: Writing injected SQL for node "test.crypto_dbt.not_null_mart_crypto_moving_averages_symbol.ab89266836"
+[0m19:52:20.476091 [debug] [Thread-2 (]: Began executing node test.crypto_dbt.not_null_mart_crypto_daily_metrics_trade_date.d1ffd80f83
+[0m19:52:20.470098 [debug] [Thread-4 (]: Began executing node test.crypto_dbt.not_null_mart_crypto_moving_averages_trade_date.077110641f
+[0m19:52:20.502071 [debug] [Thread-3 (]: Timing info for test.crypto_dbt.not_null_mart_crypto_moving_averages_symbol.ab89266836 (compile): 19:52:19.851866 => 19:52:20.495906
+[0m19:52:20.489723 [debug] [Thread-1 (]: Timing info for test.crypto_dbt.not_null_mart_crypto_daily_metrics_symbol.498a3a709a (compile): 19:52:19.861188 => 19:52:20.485420
+[0m19:52:20.549067 [debug] [Thread-3 (]: Began executing node test.crypto_dbt.not_null_mart_crypto_moving_averages_symbol.ab89266836
+[0m19:52:20.559902 [debug] [Thread-1 (]: Began executing node test.crypto_dbt.not_null_mart_crypto_daily_metrics_symbol.498a3a709a
+[0m19:52:21.467343 [debug] [Thread-3 (]: Writing runtime sql for node "test.crypto_dbt.not_null_mart_crypto_moving_averages_symbol.ab89266836"
+[0m19:52:21.492411 [debug] [Thread-1 (]: Writing runtime sql for node "test.crypto_dbt.not_null_mart_crypto_daily_metrics_symbol.498a3a709a"
+[0m19:52:21.537486 [debug] [Thread-4 (]: Writing runtime sql for node "test.crypto_dbt.not_null_mart_crypto_moving_averages_trade_date.077110641f"
+[0m19:52:21.399298 [debug] [Thread-2 (]: Writing runtime sql for node "test.crypto_dbt.not_null_mart_crypto_daily_metrics_trade_date.d1ffd80f83"
+[0m19:52:21.556692 [debug] [Thread-1 (]: Using postgres connection "test.crypto_dbt.not_null_mart_crypto_daily_metrics_symbol.498a3a709a"
+[0m19:52:21.564480 [debug] [Thread-4 (]: Using postgres connection "test.crypto_dbt.not_null_mart_crypto_moving_averages_trade_date.077110641f"
+[0m19:52:21.545701 [debug] [Thread-3 (]: Using postgres connection "test.crypto_dbt.not_null_mart_crypto_moving_averages_symbol.ab89266836"
+[0m19:52:21.571986 [debug] [Thread-2 (]: Using postgres connection "test.crypto_dbt.not_null_mart_crypto_daily_metrics_trade_date.d1ffd80f83"
+[0m19:52:21.576932 [debug] [Thread-1 (]: On test.crypto_dbt.not_null_mart_crypto_daily_metrics_symbol.498a3a709a: BEGIN
+[0m19:52:21.588432 [debug] [Thread-3 (]: On test.crypto_dbt.not_null_mart_crypto_moving_averages_symbol.ab89266836: BEGIN
+[0m19:52:21.593953 [debug] [Thread-2 (]: On test.crypto_dbt.not_null_mart_crypto_daily_metrics_trade_date.d1ffd80f83: BEGIN
+[0m19:52:21.583087 [debug] [Thread-4 (]: On test.crypto_dbt.not_null_mart_crypto_moving_averages_trade_date.077110641f: BEGIN
+[0m19:52:21.599290 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m19:52:21.605901 [debug] [Thread-3 (]: Opening a new connection, currently in state init
+[0m19:52:21.613157 [debug] [Thread-2 (]: Opening a new connection, currently in state init
+[0m19:52:21.618732 [debug] [Thread-4 (]: Opening a new connection, currently in state init
+[0m19:52:21.758113 [debug] [Thread-4 (]: SQL status: BEGIN in 0.0 seconds
+[0m19:52:21.755203 [debug] [Thread-3 (]: SQL status: BEGIN in 0.0 seconds
+[0m19:52:21.766359 [debug] [Thread-4 (]: Using postgres connection "test.crypto_dbt.not_null_mart_crypto_moving_averages_trade_date.077110641f"
+[0m19:52:21.776605 [debug] [Thread-1 (]: SQL status: BEGIN in 0.0 seconds
+[0m19:52:21.799513 [debug] [Thread-4 (]: On test.crypto_dbt.not_null_mart_crypto_moving_averages_trade_date.077110641f: /* {"app": "dbt", "dbt_version": "1.7.9", "profile_name": "crypto_postgres", "target_name": "dev", "node_id": "test.crypto_dbt.not_null_mart_crypto_moving_averages_trade_date.077110641f"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select trade_date
+from "crypto_analytics"."analytics"."mart_crypto_moving_averages"
+where trade_date is null
+
+
+
+      
+    ) dbt_internal_test
+[0m19:52:21.788769 [debug] [Thread-3 (]: Using postgres connection "test.crypto_dbt.not_null_mart_crypto_moving_averages_symbol.ab89266836"
+[0m19:52:21.803802 [debug] [Thread-1 (]: Using postgres connection "test.crypto_dbt.not_null_mart_crypto_daily_metrics_symbol.498a3a709a"
+[0m19:52:21.793702 [debug] [Thread-2 (]: SQL status: BEGIN in 0.0 seconds
+[0m19:52:21.819227 [debug] [Thread-1 (]: On test.crypto_dbt.not_null_mart_crypto_daily_metrics_symbol.498a3a709a: /* {"app": "dbt", "dbt_version": "1.7.9", "profile_name": "crypto_postgres", "target_name": "dev", "node_id": "test.crypto_dbt.not_null_mart_crypto_daily_metrics_symbol.498a3a709a"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select symbol
+from "crypto_analytics"."analytics"."mart_crypto_daily_metrics"
+where symbol is null
+
+
+
+      
+    ) dbt_internal_test
+[0m19:52:21.811834 [debug] [Thread-3 (]: On test.crypto_dbt.not_null_mart_crypto_moving_averages_symbol.ab89266836: /* {"app": "dbt", "dbt_version": "1.7.9", "profile_name": "crypto_postgres", "target_name": "dev", "node_id": "test.crypto_dbt.not_null_mart_crypto_moving_averages_symbol.ab89266836"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select symbol
+from "crypto_analytics"."analytics"."mart_crypto_moving_averages"
+where symbol is null
+
+
+
+      
+    ) dbt_internal_test
+[0m19:52:21.827064 [debug] [Thread-2 (]: Using postgres connection "test.crypto_dbt.not_null_mart_crypto_daily_metrics_trade_date.d1ffd80f83"
+[0m19:52:21.831068 [debug] [Thread-4 (]: SQL status: SELECT 1 in 0.0 seconds
+[0m19:52:21.849808 [debug] [Thread-1 (]: SQL status: SELECT 1 in 0.0 seconds
+[0m19:52:21.842970 [debug] [Thread-2 (]: On test.crypto_dbt.not_null_mart_crypto_daily_metrics_trade_date.d1ffd80f83: /* {"app": "dbt", "dbt_version": "1.7.9", "profile_name": "crypto_postgres", "target_name": "dev", "node_id": "test.crypto_dbt.not_null_mart_crypto_daily_metrics_trade_date.d1ffd80f83"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select trade_date
+from "crypto_analytics"."analytics"."mart_crypto_daily_metrics"
+where trade_date is null
+
+
+
+      
+    ) dbt_internal_test
+[0m19:52:21.863517 [debug] [Thread-3 (]: SQL status: SELECT 1 in 0.0 seconds
+[0m19:52:21.882953 [debug] [Thread-4 (]: Timing info for test.crypto_dbt.not_null_mart_crypto_moving_averages_trade_date.077110641f (execute): 19:52:20.514868 => 19:52:21.874688
+[0m19:52:21.902515 [debug] [Thread-2 (]: SQL status: SELECT 1 in 0.0 seconds
+[0m19:52:21.891121 [debug] [Thread-1 (]: Timing info for test.crypto_dbt.not_null_mart_crypto_daily_metrics_symbol.498a3a709a (execute): 19:52:20.581581 => 19:52:21.888773
+[0m19:52:21.909776 [debug] [Thread-4 (]: On test.crypto_dbt.not_null_mart_crypto_moving_averages_trade_date.077110641f: ROLLBACK
+[0m19:52:21.920932 [debug] [Thread-3 (]: Timing info for test.crypto_dbt.not_null_mart_crypto_moving_averages_symbol.ab89266836 (execute): 19:52:20.563683 => 19:52:21.914809
+[0m19:52:21.932625 [debug] [Thread-1 (]: On test.crypto_dbt.not_null_mart_crypto_daily_metrics_symbol.498a3a709a: ROLLBACK
+[0m19:52:21.946910 [debug] [Thread-3 (]: On test.crypto_dbt.not_null_mart_crypto_moving_averages_symbol.ab89266836: ROLLBACK
+[0m19:52:21.953945 [debug] [Thread-4 (]: On test.crypto_dbt.not_null_mart_crypto_moving_averages_trade_date.077110641f: Close
+[0m19:52:21.963905 [debug] [Thread-2 (]: Timing info for test.crypto_dbt.not_null_mart_crypto_daily_metrics_trade_date.d1ffd80f83 (execute): 19:52:20.505908 => 19:52:21.959458
+[0m19:52:21.969432 [debug] [Thread-3 (]: On test.crypto_dbt.not_null_mart_crypto_moving_averages_symbol.ab89266836: Close
+[0m19:52:21.973750 [debug] [Thread-1 (]: On test.crypto_dbt.not_null_mart_crypto_daily_metrics_symbol.498a3a709a: Close
+[0m19:52:21.983109 [debug] [Thread-2 (]: On test.crypto_dbt.not_null_mart_crypto_daily_metrics_trade_date.d1ffd80f83: ROLLBACK
+[0m19:52:22.012169 [info ] [Thread-4 (]: 4 of 4 PASS not_null_mart_crypto_moving_averages_trade_date .................... [[32mPASS[0m in 2.19s]
+[0m19:52:22.022409 [info ] [Thread-1 (]: 1 of 4 PASS not_null_mart_crypto_daily_metrics_symbol .......................... [[32mPASS[0m in 2.26s]
+[0m19:52:22.049843 [info ] [Thread-3 (]: 3 of 4 PASS not_null_mart_crypto_moving_averages_symbol ........................ [[32mPASS[0m in 2.24s]
+[0m19:52:22.060465 [debug] [Thread-4 (]: Finished running node test.crypto_dbt.not_null_mart_crypto_moving_averages_trade_date.077110641f
+[0m19:52:22.040677 [debug] [Thread-2 (]: On test.crypto_dbt.not_null_mart_crypto_daily_metrics_trade_date.d1ffd80f83: Close
+[0m19:52:22.077528 [debug] [Thread-1 (]: Finished running node test.crypto_dbt.not_null_mart_crypto_daily_metrics_symbol.498a3a709a
+[0m19:52:22.088328 [debug] [Thread-3 (]: Finished running node test.crypto_dbt.not_null_mart_crypto_moving_averages_symbol.ab89266836
+[0m19:52:22.117175 [info ] [Thread-2 (]: 2 of 4 PASS not_null_mart_crypto_daily_metrics_trade_date ...................... [[32mPASS[0m in 2.32s]
+[0m19:52:22.130220 [debug] [Thread-2 (]: Finished running node test.crypto_dbt.not_null_mart_crypto_daily_metrics_trade_date.d1ffd80f83
+[0m19:52:22.153222 [debug] [MainThread]: Using postgres connection "master"
+[0m19:52:22.158616 [debug] [MainThread]: On master: BEGIN
+[0m19:52:22.163239 [debug] [MainThread]: Opening a new connection, currently in state closed
+[0m19:52:22.231709 [debug] [MainThread]: SQL status: BEGIN in 0.0 seconds
+[0m19:52:22.237609 [debug] [MainThread]: On master: COMMIT
+[0m19:52:22.241855 [debug] [MainThread]: Using postgres connection "master"
+[0m19:52:22.246220 [debug] [MainThread]: On master: COMMIT
+[0m19:52:22.251924 [debug] [MainThread]: SQL status: COMMIT in 0.0 seconds
+[0m19:52:22.256011 [debug] [MainThread]: On master: Close
+[0m19:52:22.269754 [debug] [MainThread]: Connection 'master' was properly closed.
+[0m19:52:22.273804 [debug] [MainThread]: Connection 'test.crypto_dbt.not_null_mart_crypto_daily_metrics_symbol.498a3a709a' was properly closed.
+[0m19:52:22.276992 [debug] [MainThread]: Connection 'test.crypto_dbt.not_null_mart_crypto_moving_averages_symbol.ab89266836' was properly closed.
+[0m19:52:22.280729 [debug] [MainThread]: Connection 'test.crypto_dbt.not_null_mart_crypto_daily_metrics_trade_date.d1ffd80f83' was properly closed.
+[0m19:52:22.285838 [debug] [MainThread]: Connection 'test.crypto_dbt.not_null_mart_crypto_moving_averages_trade_date.077110641f' was properly closed.
+[0m19:52:22.290955 [info ] [MainThread]: 
+[0m19:52:22.295086 [info ] [MainThread]: Finished running 4 tests in 0 hours 0 minutes and 3.18 seconds (3.18s).
+[0m19:52:22.308633 [debug] [MainThread]: Command end result
+[0m19:52:22.368803 [info ] [MainThread]: 
+[0m19:52:22.373179 [info ] [MainThread]: [32mCompleted successfully[0m
+[0m19:52:22.376946 [info ] [MainThread]: 
+[0m19:52:22.381220 [info ] [MainThread]: Done. PASS=4 WARN=0 ERROR=0 SKIP=0 TOTAL=4
+[0m19:52:22.388022 [debug] [MainThread]: Resource report: {"command_name": "test", "command_success": true, "command_wall_clock_time": 6.901594, "process_user_time": 22.622347, "process_kernel_time": 1.014455, "process_mem_max_rss": "125388", "process_out_blocks": "1720", "process_in_blocks": "0"}
+[0m19:52:22.393462 [debug] [MainThread]: Command `dbt test` succeeded at 19:52:22.392112 after 6.91 seconds
+[0m19:52:22.397725 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x73fbbd678a70>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x73fbbe21e330>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x73fbbd16aa50>]}
+[0m19:52:22.402344 [debug] [MainThread]: Flushing usage events

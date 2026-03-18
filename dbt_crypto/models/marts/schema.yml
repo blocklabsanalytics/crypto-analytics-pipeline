@@ -1,0 +1,22 @@
+version: 2
+
+models:
+  - name: mart_crypto_daily_metrics
+    description: "Daily aggregated metrics for cryptocurrencies."
+    columns:
+      - name: symbol
+        tests:
+          - not_null
+      - name: trade_date
+        tests:
+          - not_null
+  
+  - name: mart_crypto_moving_averages
+    description: "7-day and 30-day moving averages of close prices."
+    columns:
+      - name: symbol
+        tests:
+          - not_null
+      - name: trade_date
+        tests:
+          - not_null
