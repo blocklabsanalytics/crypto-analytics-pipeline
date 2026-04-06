@@ -4,10 +4,10 @@ datasources:
     type: postgres
     access: proxy
     url: postgres:5432
-    user: crypto_user
-    database: crypto_analytics
+    user: ${POSTGRES_USER}
+    database: ${POSTGRES_DB}
     secureJsonData:
-      password: crypto_password
+      password: $POSTGRES_PASSWORD
     jsonData:
       postgresVersion: 15
       sslmode: disable
